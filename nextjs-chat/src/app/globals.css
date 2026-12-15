@@ -6,19 +6,6 @@
   transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-/* ─── FIX: Hide whitespace prose nodes inside layout containers ─── */
-[data-mdocui-grid] > [data-mdocui-prose],
-[data-mdocui-grid] > span,
-[data-mdocui-grid] > div:has(> [data-mdocui-prose]:only-child),
-[data-mdocui-stack] > [data-mdocui-prose],
-[data-mdocui-stack] > span,
-[data-mdocui-stack] > div:has(> [data-mdocui-prose]:only-child),
-[data-mdocui-button-group] > [data-mdocui-prose],
-[data-mdocui-button-group] > span,
-[data-mdocui-button-group] > div:has(> [data-mdocui-prose]:only-child) {
-  display: none !important;
-}
-
 /* ─── Grid responsive: horizontal scroll for 3+ columns ─── */
 [data-mdocui-grid] {
   max-width: 100% !important;
@@ -490,6 +477,14 @@
 }
 [data-mdocui-prose] a:hover {
   color: #2563eb !important;
+}
+
+/* Tailwind's reset removes list markers */
+[data-mdocui-prose] ul {
+  list-style: disc;
+}
+[data-mdocui-prose] ol {
+  list-style: decimal;
 }
 
 /* ─── Smooth message entry ─── */
