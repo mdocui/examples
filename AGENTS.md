@@ -2,7 +2,7 @@
 
 ## Structure
 
-- `nextjs-chat/`: ShopMetrics: e-commerce analytics demo with Next.js 16
+- `nextjs-chat/`: demo gallery with Next.js 16: ShopMetrics plus analytics, booking, trip and code demos
 
 ## Running
 
@@ -15,10 +15,13 @@ pnpm dev
 
 ## Key files
 
-- `src/app/api/chat/route.ts`: system prompt + LLM streaming (Zod validated)
+- `src/app/api/chat/route.ts`: LLM streaming (Zod validated), picks the prompt from the `demo` field
+- `src/app/api/chat/prompts.ts`: per-demo system prompts, built once and cached
+- `src/lib/demos.ts`: demo configs (name, suggestions, placeholder, components shown)
 - `src/lib/mdocui.tsx`: shared known tags, classNames, prose renderer and error handler
 - `src/app/mdoc-message.tsx`: StreamingParser + Renderer integration with theme-aware classNames
-- `src/app/demo/ecommerce/page.tsx`: chat UI with `useRenderer`, action handling, streaming indicator
+- `src/app/demo/demo-chat.tsx`: chat UI with `useRenderer`, action handling, streaming indicator, shared by every demo
+- `src/app/demo/page.tsx`: the `/demo` gallery; `src/app/demo/[slug]/page.tsx` serves the four new demos
 - `src/app/demo/ecommerce-web-component/page.tsx`: the same chat rendered by the `<mdoc-ui>` custom element
 - `src/app/globals.css`: chart/progress color overrides via data-* attributes
 - `src/app/theme-provider.tsx`: light/dark theme context with localStorage persistence

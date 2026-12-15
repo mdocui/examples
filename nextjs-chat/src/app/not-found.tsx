@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const links = [
 	{ href: '/', label: 'Home' },
 	{ href: '/playground', label: 'Playground' },
-	{ href: '/demo/ecommerce', label: 'Shop demo' },
+	{ href: '/demo', label: 'Demos' },
 ]
 
 export default function NotFound() {

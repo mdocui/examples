@@ -24,6 +24,17 @@ pnpm dev
 
 Open http://localhost:3000
 
+## Demo gallery
+
+Open `/demo` for the gallery. Besides ShopMetrics there are four more demos, each with its own system prompt and suggestions:
+
+- `/demo/analytics`: SaaS product analytics with stat grids, charts, cohort tables and tabs
+- `/demo/booking`: table and meeting bookings with forms, availability badges and confirmations
+- `/demo/trip`: day-by-day itineraries with accordions, image cards, budget progress and links
+- `/demo/code`: code explanations and fixes with code blocks, before and after tabs and difference tables
+
+Demo configs live in `src/lib/demos.ts` and prompts in `src/app/api/chat/prompts.ts`. The page sends `demo` in the request body to pick the prompt.
+
 ## What it demonstrates
 
 - **Nested composition**: `card > grid > stat` for KPI dashboards

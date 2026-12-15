@@ -52,5 +52,5 @@ Content: callout, badge, image, code-block, link
 - GitHub: https://github.com/mdocui/mdocui
 - npm: https://www.npmjs.com/org/mdocui
 - SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
-- Live Demo: https://mdocui.vercel.app/demo/ecommerce
+- Live Demos: https://mdocui.vercel.app/demo
 - Playground: https://mdocui.vercel.app/playground
