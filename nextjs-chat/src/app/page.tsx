@@ -194,7 +194,7 @@ export default function Home() {
 
 					<div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6">
 						<Link
-							href="/demo/ecommerce"
+							href="/demo"
 							className="px-5 sm:px-6 py-3 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
 						>
 							Try Demo
