@@ -54,6 +54,34 @@ const packages = [
 		available: true,
 	},
 	{
+		name: '@mdocui/web-components',
+		description: '<mdoc-ui> custom element for any framework',
+		badge: 'https://img.shields.io/npm/v/@mdocui/web-components?color=blue',
+		downloads: 'https://img.shields.io/npm/dm/@mdocui/web-components?color=green',
+		available: true,
+	},
+	{
+		name: '@mdocui/ai-sdk',
+		description: 'MdocMessage for AI SDK useChat',
+		badge: 'https://img.shields.io/npm/v/@mdocui/ai-sdk?color=blue',
+		downloads: 'https://img.shields.io/npm/dm/@mdocui/ai-sdk?color=green',
+		available: true,
+	},
+	{
+		name: '@mdocui/ag-ui',
+		description: 'Stream AG-UI agent runs into a renderer',
+		badge: 'https://img.shields.io/npm/v/@mdocui/ag-ui?color=blue',
+		downloads: 'https://img.shields.io/npm/dm/@mdocui/ag-ui?color=green',
+		available: true,
+	},
+	{
+		name: '@mdocui/langchain',
+		description: 'Stream LangChain and LangGraph output',
+		badge: 'https://img.shields.io/npm/v/@mdocui/langchain?color=blue',
+		downloads: 'https://img.shields.io/npm/dm/@mdocui/langchain?color=green',
+		available: true,
+	},
+	{
 		name: '@mdocui/vue',
 		description: 'Vue renderer',
 		badge: null,
@@ -375,7 +403,7 @@ export default function Home() {
 						},
 						{
 							q: 'What frameworks are supported?',
-							a: '@mdocui/core is framework-agnostic. @mdocui/react is the first renderer. Vue and Svelte renderers are on the roadmap.',
+							a: '@mdocui/core is framework-agnostic. @mdocui/react renders in React, and @mdocui/web-components gives a <mdoc-ui> element for any framework or none. Vue and Svelte renderers are on the roadmap.',
 						},
 					].map((faq) => (
 						<details key={faq.q} className="group border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
