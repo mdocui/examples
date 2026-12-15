@@ -139,6 +139,9 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 				sendMessage(`Form submitted: ${summary}`)
 			} else if (event.type === 'button_click' && event.action === 'open_url' && event.params?.url) {
 				window.open(event.params.url as string, '_blank')
+			} else if (event.type === 'link_click' && event.href) {
+				// The link component prevents default navigation and reports the href here
+				window.open(event.href, '_blank', 'noopener,noreferrer')
 			}
 		},
 		[sendMessage],
