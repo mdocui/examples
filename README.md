@@ -20,7 +20,7 @@ Example apps demonstrating [mdocUI](https://github.com/mdocui/mdocui): generativ
 
 | Example | Stack | Description |
 |---------|-------|-------------|
-| [ShopMetrics](./nextjs-chat) | Next.js 16, React 19, Tailwind v4 | E-commerce analytics with nested dashboards, charts, tables |
+| [Demo gallery](./nextjs-chat) | Next.js 16, React 19, Tailwind v4 | ShopMetrics e-commerce analytics plus product analytics, booking, trip planner and code helper demos |
 
 ## Quick start
 

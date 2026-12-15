@@ -435,7 +435,7 @@ export default function Home() {
 						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">GitHub</a>
 						<a href="https://www.npmjs.com/org/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">npm</a>
 						<a href="https://mdocui.github.io" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">Documentation</a>
-						<Link href="/demo/ecommerce" className="hover:text-zinc-300 transition-colors">Live Demo</Link>
+						<Link href="/demo" className="hover:text-zinc-300 transition-colors">Live Demo</Link>
 						<a href="https://github.com/mdocui/mdocui/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">SKILL.md</a>
 					</nav>
 				</div>
