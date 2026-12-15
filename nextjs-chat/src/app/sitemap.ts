@@ -6,9 +6,14 @@ const baseUrl = 'https://mdocui.vercel.app'
 // page here is one edit instead of two, and lastmod tracks the build.
 const routes: { path: string; priority: number }[] = [
 	{ path: '/', priority: 1.0 },
+	{ path: '/demo', priority: 0.9 },
 	{ path: '/demo/ecommerce', priority: 0.8 },
 	{ path: '/demo/ecommerce-react', priority: 0.8 },
 	{ path: '/demo/ecommerce-web-component', priority: 0.8 },
+	{ path: '/demo/analytics', priority: 0.8 },
+	{ path: '/demo/booking', priority: 0.8 },
+	{ path: '/demo/trip', priority: 0.8 },
+	{ path: '/demo/code', priority: 0.8 },
 	{ path: '/playground', priority: 0.8 },
 ]
 
