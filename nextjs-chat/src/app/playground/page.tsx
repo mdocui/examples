@@ -3,9 +3,7 @@
 import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { StreamingParser } from '@mdocui/core'
 import { Renderer } from '@mdocui/react'
-import { registry, renderProse } from '@/lib/mdocui'
-
-const knownTags = registry.knownTags()
+import { knownTags, renderProse } from '@/lib/mdocui'
 
 const defaultMarkup = `## Store Dashboard: March 2026
 
@@ -65,9 +63,9 @@ You've crossed **$45K monthly revenue** for the first time! {% badge label="New 
 {% /form %}
 {% /card %}
 
-{% button action="continue" label="View full analytics" variant="primary" /%}
-{% button action="continue" label="Compare with last month" variant="outline" /%}
-{% button action="continue" label="Forecast next quarter" variant="ghost" /%}`
+{% button action="send" label="View full analytics" variant="primary" /%}
+{% button action="send" label="Compare with last month" variant="outline" /%}
+{% button action="send" label="Forecast next quarter" variant="ghost" /%}`
 
 export default function Playground() {
 	const [content, setContent] = useState(defaultMarkup)
@@ -136,7 +134,6 @@ export default function Playground() {
 						) : (
 							<Renderer
 								nodes={nodes}
-								registry={registry}
 								meta={meta}
 								renderProse={renderProse}
 							/>

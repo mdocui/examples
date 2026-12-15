@@ -4,6 +4,7 @@
 // below the send button is a React component.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import type { ActionEvent } from '@mdocui/core'
 
 const SUGGESTIONS = [
 	'Show me Q4 revenue by month',
@@ -35,11 +36,9 @@ export default function WebComponentDemo() {
 		if (!host) return
 
 		const onAction = (e: Event) => {
-			const detail = (e as CustomEvent).detail
-			setLastAction(`${detail.type}: ${detail.label ?? detail.action}`)
-			if (detail.type === 'button_click' && detail.action === 'continue' && detail.label) {
-				send(detail.label)
-			}
+			const detail = (e as CustomEvent<ActionEvent>).detail
+			setLastAction(`${detail.type}: ${detail.type === 'send' ? detail.text : detail.action}`)
+			if (detail.type === 'send') send(detail.text)
 		}
 		const onError = (e: Event) => {
 			const detail = (e as CustomEvent).detail

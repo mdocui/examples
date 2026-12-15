@@ -7,11 +7,9 @@
 
 import { useMemo } from 'react'
 import { StreamingParser } from '@mdocui/core'
-import { Renderer, defaultComponents } from '@mdocui/react'
+import { Renderer } from '@mdocui/react'
 import type { ActionEvent } from '@mdocui/core'
-import { handleComponentError, registry, rendererClassNames, renderProse } from '@/lib/mdocui'
-
-const knownTags = registry.knownTags()
+import { handleComponentError, knownTags, rendererClassNames, renderProse } from '@/lib/mdocui'
 
 interface MdocMessageProps {
 	content: string
@@ -29,7 +27,6 @@ export function MdocMessage({ content, onAction }: MdocMessageProps) {
 	return (
 		<Renderer
 			nodes={nodes}
-			components={defaultComponents}
 			isStreaming={false}
 			onAction={onAction}
 			onError={handleComponentError}

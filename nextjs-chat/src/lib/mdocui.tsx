@@ -1,20 +1,17 @@
 'use client'
 
 /**
- * Shared mdocUI primitives: registry, classNames, prose renderer.
+ * Shared mdocUI primitives: known tags, classNames, prose renderer.
  * Import from here so every part of the app uses the same configuration.
  */
 
-import { ComponentRegistry, allDefinitions } from '@mdocui/core'
+import { createRegistry } from '@mdocui/core'
 import { SimpleMarkdown } from '@mdocui/react'
 import type { ComponentErrorEvent } from '@mdocui/react'
 
-// ── Registry ────────────────────────────────────────────────────────────────
-// coerce: true turns on LLM-friendly mode.
-// When strict Zod validation fails (e.g. LLM sends "Up" instead of "up"),
-// the registry falls back to raw props instead of dropping the component.
-export const registry = new ComponentRegistry({ coerce: true })
-registry.registerAll(allDefinitions)
+// ── Known tags ──────────────────────────────────────────────────────────────
+// For a standalone StreamingParser; useRenderer works these out itself.
+export const knownTags = createRegistry().knownTags()
 
 // ── classNames ──────────────────────────────────────────────────────────────
 // Tailwind overrides for default component inline styles.

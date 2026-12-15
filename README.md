@@ -38,11 +38,16 @@ Open http://localhost:3000
 
 Visit `/playground` in the running app to experiment with mdocUI tags interactively.
 
-### Latest features (v0.6.4)
+### Built on mdocUI 0.9
 
+- **`component()`**: custom or restyled components are a list passed to `useRenderer({ components })` and `<Renderer components={components} />`; the built-ins are always included
+- **`createRegistry()`**: the built-ins plus your definitions, for `generatePrompt(registry, options)`
+- **Typed actions**: `onAction` receives an `ActionEvent` union; a button with `action="send"` fires `{ type: 'send', text }` with its label
 - **Shimmer placeholders**: animated loading state while components stream in (`ComponentShimmer` or custom `renderPendingComponent`)
 - **`contextData`**: pass arbitrary app data to components via the Renderer prop
 - **Verbosity prompt modes**: `generatePrompt(registry, { verbosity: 'minimal' | 'default' | 'detailed' })` controls system prompt size
+
+Upgrading your own app from 0.8? See [Upgrading from 0.8](https://github.com/mdocui/mdocui#upgrading-from-08).
 
 ## Links
 

@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ActionEvent } from '@mdocui/core'
-import { useRenderer, Renderer, defaultComponents } from '@mdocui/react'
+import { useRenderer, Renderer } from '@mdocui/react'
 import { MdocMessage } from '../../mdoc-message'
-import { handleComponentError, registry, rendererClassNames, renderProse } from '@/lib/mdocui'
+import { handleComponentError, rendererClassNames, renderProse } from '@/lib/mdocui'
 
 interface Message {
 	id: string
@@ -37,7 +37,7 @@ export default function Chat() {
 		completedMessagesRef.current = completedMessages
 	}, [completedMessages])
 
-	const { nodes, meta, isStreaming, push, done, reset } = useRenderer({ registry })
+	const { nodes, meta, isStreaming, push, done, reset } = useRenderer()
 
 	// Auto-scroll: only follows if already within 120 px of the bottom.
 	const scrollRafRef = useRef<number | null>(null)
@@ -136,14 +136,14 @@ export default function Chat() {
 
 	const handleAction = useCallback(
 		(event: ActionEvent) => {
-			if (event.action === 'continue' && event.label) {
-				sendMessage(event.label)
-			} else if (event.action.startsWith('submit:') && event.formState) {
+			if (event.type === 'send') {
+				sendMessage(event.text)
+			} else if (event.type === 'form_submit') {
 				const summary = Object.entries(event.formState)
 					.map(([k, v]) => `${k}: ${v}`)
 					.join(', ')
 				sendMessage(`Form submitted: ${summary}`)
-			} else if (event.action === 'open_url' && event.params?.url) {
+			} else if (event.type === 'button_click' && event.action === 'open_url' && event.params?.url) {
 				window.open(event.params.url as string, '_blank')
 			}
 		},
@@ -261,7 +261,6 @@ export default function Chat() {
 								<Renderer
 									nodes={nodes}
 									meta={meta}
-									components={defaultComponents}
 									isStreaming={isStreaming}
 									onAction={handleAction}
 									onError={handleComponentError}

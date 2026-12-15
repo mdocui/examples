@@ -30,7 +30,7 @@ Open http://localhost:3000
 - **Multi-view data**: `tabs > tab` with tables and charts inside
 - **Data visualization**: charts, tables, stats, progress bars
 - **Alerts**: callouts for low stock, churn risk, anomalies
-- **Interactivity**: buttons for drill-down, forms for filters
+- **Interactivity**: `action="send"` buttons post follow-up questions, forms submit filters
 - **Theme switching**: light/dark mode via Tailwind `classNames`
 - **Prompt merging**: library auto-generates syntax/component docs, app adds domain rules
 

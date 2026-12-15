@@ -1,10 +1,9 @@
 import Anthropic from '@anthropic-ai/sdk'
 import OpenAI from 'openai'
 import { z } from 'zod'
-import { ComponentRegistry, generatePrompt, allDefinitions, defaultGroups } from '@mdocui/core'
+import { createRegistry, generatePrompt, defaultGroups } from '@mdocui/core'
 
-const registry = new ComponentRegistry()
-registry.registerAll(allDefinitions)
+const registry = createRegistry()
 
 function buildSystemPrompt() {
 	const today = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
@@ -36,11 +35,10 @@ Generate fresh, varied, realistic fictional data for every response. Vary produc
 		'RULE 5: table MUST include headers array and rows array with actual data rows.',
 		'RULE 6: tabs MUST contain tab children, and each tab MUST contain content (cards, charts, tables, or prose).',
 		'For stat trend: use trend="up" for growth, trend="down" for decline, trend="stable" for flat/no significant change. Never use "neutral" or "flat". "stable" is the correct value.',
-		'Buttons can carry extra context props beyond action and label. Example: {% button action="continue" label="View by region" metric="revenue" period="Q4" /%}: the extra props are passed through to the action handler.',
 		'Use callout type="warning" for alerts, type="success" for positive highlights.',
 		'Use accordion to hide detailed breakdowns.',
 		'For product browsing queries, render products as cards in a grid cols=3. Each card contains: image tag, bold product name, price and rating line, short description, and a button with the product name in the label.',
-		'End every response with 2-3 buttons using action="continue".',
+		'End every response with 2-3 buttons using action="send".',
 		'Use progress for goals/targets. Use badge for status labels.',
 	],
 	examples: [
@@ -60,9 +58,9 @@ Generate fresh, varied, realistic fictional data for every response. Vary produc
 3 products are below reorder threshold. Review inventory before the weekend rush.
 {% /callout %}
 
-{% button action="continue" label="View low stock items" /%}
-{% button action="continue" label="Show top products" /%}
-{% button action="continue" label="Customer breakdown" /%}`,
+{% button action="send" label="View low stock items" /%}
+{% button action="send" label="Show top products" /%}
+{% button action="send" label="Customer breakdown" /%}`,
 
 		`Here are your top selling products this month:
 
@@ -77,8 +75,8 @@ Generate fresh, varied, realistic fictional data for every response. Vary produc
 {% /grid %}
 {% /accordion %}
 
-{% button action="continue" label="Show trending products" /%}
-{% button action="continue" label="Inventory status" /%}`,
+{% button action="send" label="Show trending products" /%}
+{% button action="send" label="Inventory status" /%}`,
 
 		`Here are the top running shoes under $200:
 
@@ -92,7 +90,7 @@ Generate fresh, varied, realistic fictional data for every response. Vary produc
 
 Lightweight mesh upper with responsive cushioning for daily runs.
 
-{% button action="continue" label="View CloudRunner Pro" variant="primary" /%}
+{% button action="send" label="View CloudRunner Pro" variant="primary" /%}
 {% /card %}
 {% card %}
 {% image src="https://placehold.co/300x200/EBF4FF/3B82F6?text=TrailBlazer+X" alt="TrailBlazer X" /%}
@@ -103,7 +101,7 @@ Lightweight mesh upper with responsive cushioning for daily runs.
 
 Rugged outsole built for off-road terrain and trail running.
 
-{% button action="continue" label="View TrailBlazer X" variant="primary" /%}
+{% button action="send" label="View TrailBlazer X" variant="primary" /%}
 {% /card %}
 {% card %}
 {% image src="https://placehold.co/300x200/EBF4FF/3B82F6?text=SpeedLite+3" alt="SpeedLite 3" /%}
@@ -114,13 +112,13 @@ Rugged outsole built for off-road terrain and trail running.
 
 Carbon plate design for race day performance and speed.
 
-{% button action="continue" label="View SpeedLite 3" variant="primary" /%}
+{% button action="send" label="View SpeedLite 3" variant="primary" /%}
 {% /card %}
 {% /grid %}
 
-{% button action="continue" label="Filter by brand" variant="outline" /%}
-{% button action="continue" label="Sort by price" variant="outline" /%}
-{% button action="continue" label="Compare selected" variant="outline" /%}`,
+{% button action="send" label="Filter by brand" variant="outline" /%}
+{% button action="send" label="Sort by price" variant="outline" /%}
+{% button action="send" label="Compare selected" variant="outline" /%}`,
 	],
 })}
 
