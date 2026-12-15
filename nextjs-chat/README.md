@@ -47,7 +47,9 @@ Open http://localhost:3000
 | Provider | Key | Model |
 |----------|-----|-------|
 | Anthropic | `ANTHROPIC_API_KEY` | claude-haiku-4-5 |
-| OpenAI | `OPENAI_API_KEY` | gpt-4o-mini |
+| OpenAI | `OPENAI_API_KEY` | gpt-5.4-nano |
+
+Any OpenAI-compatible gateway works too: set `OPENAI_BASE_URL` to its `/v1` URL and `OPENAI_MODEL` to the model name.
 
 ## Links
 

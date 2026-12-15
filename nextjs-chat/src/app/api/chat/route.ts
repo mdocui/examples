@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import OpenAI from 'openai'
 import { z } from 'zod'
 import { createRegistry, generatePrompt, defaultGroups } from '@mdocui/core'
+import { DEMO_LIMIT_MESSAGE } from '@/lib/demo-message'
 
 const registry = createRegistry()
 
@@ -144,9 +145,14 @@ export async function POST(req: Request) {
 		if (process.env.OPENAI_API_KEY) {
 			return await streamOpenAI(messages)
 		}
-		return Response.json({ error: 'This is a live demo: no API key is configured on this deployment.\n\nClone the [example repo](https://github.com/mdocui/examples) and add your own `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` to run it locally, or [sponsor the project](https://github.com/sponsors/pnutmath) to support development.' }, { status: 503 })
+		return Response.json({ error: DEMO_LIMIT_MESSAGE }, { status: 503 })
 	} catch (err) {
 		console.error('[chat] API error:', err)
+		// A spent budget or upstream rate limit reads as the demo limit, not a broken app
+		const status = (err as { status?: number }).status
+		if (status === 429 || status === 402 || /budget/i.test(String(err))) {
+			return Response.json({ error: DEMO_LIMIT_MESSAGE }, { status: 503 })
+		}
 		return Response.json({ error: 'API request failed. Check your API key and try again.' }, { status: 503 })
 	}
 }
@@ -182,25 +188,22 @@ async function streamAnthropic(messages: ChatMessage[]) {
 }
 
 async function streamOpenAI(messages: ChatMessage[]) {
+	// The SDK reads OPENAI_BASE_URL, so any OpenAI-compatible gateway works
 	const client = new OpenAI()
 
-	const input = messages.map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }))
-
-	const stream = await client.responses.create({
-		model: 'gpt-5.4-nano',
-		instructions: buildSystemPrompt(),
-		max_output_tokens: 4096,
+	const stream = await client.chat.completions.create({
+		model: process.env.OPENAI_MODEL ?? 'gpt-5.4-nano',
+		max_completion_tokens: 4096,
 		stream: true,
-		input,
+		messages: [{ role: 'system', content: buildSystemPrompt() }, ...messages],
 	})
 
 	const encoder = new TextEncoder()
 	const readable = new ReadableStream({
 		async start(controller) {
-			for await (const event of stream) {
-				if (event.type === 'response.output_text.delta') {
-					controller.enqueue(encoder.encode(event.delta))
-				}
+			for await (const chunk of stream) {
+				const delta = chunk.choices[0]?.delta?.content
+				if (delta) controller.enqueue(encoder.encode(delta))
 			}
 			controller.close()
 		},

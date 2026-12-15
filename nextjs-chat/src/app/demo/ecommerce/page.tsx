@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ActionEvent } from '@mdocui/core'
+import { DEMO_LIMIT_MESSAGE } from '@/lib/demo-message'
 import { useRenderer, Renderer } from '@mdocui/react'
 import { MdocMessage } from '../../mdoc-message'
 import { handleComponentError, rendererClassNames, renderProse } from '@/lib/mdocui'
@@ -93,7 +94,7 @@ export default function Chat() {
 
 				if (!res.ok) {
 					const errorBody = await res.json().catch(() => null)
-					throw new Error(errorBody?.error ?? `Request failed (${res.status})`)
+					throw new Error(res.status === 429 ? DEMO_LIMIT_MESSAGE : (errorBody?.error ?? `Request failed (${res.status})`))
 				}
 				if (!res.body) throw new Error('No response stream')
 
