@@ -155,9 +155,9 @@ export default function Home() {
 	return (
 		<div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
 			{/* Hero: always dark for logo visibility */}
-			<div className="bg-zinc-950 text-zinc-100">
+			<div className="bg-zinc-950 text-zinc-100 overflow-x-clip">
 			<section className="relative px-6 pt-20 pb-24 flex flex-col items-center text-center max-w-4xl mx-auto">
-				<div className="flex flex-col items-center">
+				<div className="flex flex-col items-center w-full">
 					{/* Gradient glow behind heading */}
 					<div className="absolute top-16 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 

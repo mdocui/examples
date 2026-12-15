@@ -293,28 +293,9 @@ export async function POST(req: Request) {
 
 ## Common Patterns
 
-### Grid whitespace fix
+### Line breaks between components
 
-The streaming parser emits whitespace prose nodes between component tags. Inside a `grid`, these take up grid cells and break layout. Fix by skipping whitespace-only prose:
-
-```tsx
-renderProse={(text, key) => {
-  if (!text.trim()) return null
-  return (
-    <div key={key}>
-      <SimpleMarkdown content={text} dataKey={key} />
-    </div>
-  )
-}}
-```
-
-Or via CSS as a fallback:
-
-```css
-[data-mdocui-grid] > div:has(> [data-mdocui-prose]:only-child) {
-  display: none !important;
-}
-```
+Since 0.9.1 the renderers skip the line breaks between children of `tabs`, `form`, `button-group`, `grid` and `stack`, so no workaround is needed. Don't hide `[data-mdocui-prose]` or `span` inside a grid or stack with CSS: that also hides real text and badges.
 
 ### Product card layout (PLP/PDP)
 
@@ -374,7 +355,7 @@ Override with a full markdown renderer if you need GFM tables, images, or nested
 />
 ```
 
-To skip rendering whitespace-only prose (fixes grid layout issues with whitespace nodes):
+To skip rendering whitespace-only prose:
 
 ```tsx
 renderProse={(text, key) => {

@@ -1,0 +1,3 @@
+# Our own packages are installed as soon as they are released
+minimumReleaseAgeExclude:
+  - '@mdocui/*'
