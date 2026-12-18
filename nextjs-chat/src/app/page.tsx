@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CopyButton } from './copy-button'
+import { demos } from '@/lib/demos'
 
 const installCmd = 'pnpm add @mdocui/core @mdocui/react'
 
@@ -226,13 +227,30 @@ export default function Home() {
 				<p className="text-zinc-500 dark:text-zinc-400 text-center mb-10 max-w-xl mx-auto">An LLM streams a full analytics dashboard: stats, charts, tables, and action buttons: all in real-time.</p>
 				<div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg">
 					<img
-						src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo.gif"
+						src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-ecommerce.gif"
 						alt="mdocUI demo: LLM streaming a dashboard with stats, charts, tables, and action buttons in real-time"
 						className="w-full"
 						width={1200}
 						height={676}
 						loading="lazy"
 					/>
+				</div>
+				<div className="grid sm:grid-cols-2 gap-6 mt-8">
+					{(['analytics', 'booking', 'trip', 'code'] as const).map((slug) => (
+						<Link key={slug} href={`/demo/${slug}`} className="group block">
+							<div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow group-hover:border-blue-500 transition-colors">
+								<img
+									src={`https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-${slug}.gif`}
+									alt={`${demos[slug].name} demo: ${demos[slug].description}`}
+									className="w-full"
+									width={1200}
+									height={676}
+									loading="lazy"
+								/>
+							</div>
+							<p className="mt-2 text-sm text-center text-zinc-500 dark:text-zinc-400 group-hover:text-blue-500">{demos[slug].name}</p>
+						</Link>
+					))}
 				</div>
 			</section>
 
