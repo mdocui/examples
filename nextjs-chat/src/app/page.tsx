@@ -227,7 +227,7 @@ export default function Home() {
 				<p className="text-zinc-500 dark:text-zinc-400 text-center mb-10 max-w-xl mx-auto">An LLM streams a full analytics dashboard: stats, charts, tables, and action buttons: all in real-time.</p>
 				<div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow-lg">
 					<img
-						src="/demos/ecommerce.gif"
+						src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-ecommerce.gif"
 						alt="mdocUI demo: LLM streaming a dashboard with stats, charts, tables, and action buttons in real-time"
 						className="w-full"
 						width={1200}
@@ -240,7 +240,7 @@ export default function Home() {
 						<Link key={slug} href={`/demo/${slug}`} className="group block">
 							<div className="rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 shadow group-hover:border-blue-500 transition-colors">
 								<img
-									src={`/demos/${slug}.gif`}
+									src={`https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-${slug}.gif`}
 									alt={`${demos[slug].name} demo: ${demos[slug].description}`}
 									className="w-full"
 									width={1200}

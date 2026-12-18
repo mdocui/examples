@@ -13,12 +13,12 @@
 Example apps demonstrating [mdocUI](https://github.com/mdocui/mdocui): generative UI for LLMs using Markdoc `{% %}` tag syntax.
 
 <p align="center">
-  <img src="nextjs-chat/public/demos/ecommerce.gif" alt="mdocUI demo: streaming dashboard with charts, stats, and tables" width="800">
+  <img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-ecommerce.gif" alt="mdocUI demo: streaming dashboard with charts, stats, and tables" width="800">
 </p>
 
 <table>
-<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/analytics"><img src="nextjs-chat/public/demos/analytics.gif" alt="mdocUI Product analytics demo: stat grids, charts and cohort tables" width="400"></a><br><sub><b>Product analytics</b>: stat grids, charts and cohort tables</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/booking"><img src="nextjs-chat/public/demos/booking.gif" alt="mdocUI Booking assistant demo: forms, selects and availability badges" width="400"></a><br><sub><b>Booking assistant</b>: forms, selects and availability badges</sub></td></tr>
-<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/trip"><img src="nextjs-chat/public/demos/trip.gif" alt="mdocUI Trip planner demo: day-by-day cards, budget bars and links" width="400"></a><br><sub><b>Trip planner</b>: day-by-day cards, budget bars and links</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/code"><img src="nextjs-chat/public/demos/code.gif" alt="mdocUI Code helper demo: code blocks, before and after tabs, callouts" width="400"></a><br><sub><b>Code helper</b>: code blocks, before and after tabs, callouts</sub></td></tr>
+<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/analytics"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-analytics.gif" alt="mdocUI Product analytics demo: stat grids, charts and cohort tables" width="400"></a><br><sub><b>Product analytics</b>: stat grids, charts and cohort tables</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/booking"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-booking.gif" alt="mdocUI Booking assistant demo: forms, selects and availability badges" width="400"></a><br><sub><b>Booking assistant</b>: forms, selects and availability badges</sub></td></tr>
+<tr><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/trip"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-trip.gif" alt="mdocUI Trip planner demo: day-by-day cards, budget bars and links" width="400"></a><br><sub><b>Trip planner</b>: day-by-day cards, budget bars and links</sub></td><td align="center" width="50%"><a href="https://mdocui.vercel.app/demo/code"><img src="https://raw.githubusercontent.com/mdocui/.github/main/assets/demo-code.gif" alt="mdocUI Code helper demo: code blocks, before and after tabs, callouts" width="400"></a><br><sub><b>Code helper</b>: code blocks, before and after tabs, callouts</sub></td></tr>
 </table>
 
 ## Examples
