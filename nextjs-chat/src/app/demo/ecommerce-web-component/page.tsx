@@ -32,28 +32,6 @@ export default function WebComponentDemo() {
 		import('@mdocui/web-components').then(() => setReady(true))
 	}, [])
 
-	useEffect(() => {
-		const host = hostRef.current
-		if (!host) return
-
-		const onAction = (e: Event) => {
-			const detail = (e as CustomEvent<ActionEvent>).detail
-			setLastAction(`${detail.type}: ${detail.type === 'send' ? detail.text : detail.action}`)
-			if (detail.type === 'send') send(detail.text)
-		}
-		const onError = (e: Event) => {
-			const detail = (e as CustomEvent).detail
-			console.error('[mdocui]', detail.componentName, detail.error)
-		}
-
-		host.addEventListener('mdocui:action', onAction)
-		host.addEventListener('mdocui:error', onError)
-		return () => {
-			host.removeEventListener('mdocui:action', onAction)
-			host.removeEventListener('mdocui:error', onError)
-		}
-	})
-
 	const send = useCallback(async (content: string) => {
 		const host = hostRef.current
 		if (!content.trim() || !host || loading) return
@@ -90,6 +68,28 @@ export default function WebComponentDemo() {
 			setLoading(false)
 		}
 	}, [loading])
+
+	useEffect(() => {
+		const host = hostRef.current
+		if (!host) return
+
+		const onAction = (e: Event) => {
+			const detail = (e as CustomEvent<ActionEvent>).detail
+			setLastAction(`${detail.type}: ${detail.type === 'send' ? detail.text : detail.action}`)
+			if (detail.type === 'send') send(detail.text)
+		}
+		const onError = (e: Event) => {
+			const detail = (e as CustomEvent).detail
+			console.error('[mdocui]', detail.componentName, detail.error)
+		}
+
+		host.addEventListener('mdocui:action', onAction)
+		host.addEventListener('mdocui:error', onError)
+		return () => {
+			host.removeEventListener('mdocui:action', onAction)
+			host.removeEventListener('mdocui:error', onError)
+		}
+	}, [send])
 
 	return (
 		<div className="max-w-3xl mx-auto px-4 py-8">
@@ -128,19 +128,19 @@ export default function WebComponentDemo() {
 					onChange={(e) => setInput(e.target.value)}
 					placeholder="Ask about your store"
 					disabled={loading || !ready}
-					className="flex-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-transparent"
+					className="flex-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
 				/>
 				<button
 					type="submit"
 					disabled={loading || !ready || !input.trim()}
-					className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 disabled:opacity-40"
+					className="px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
 				>
 					{loading ? 'streaming' : 'Send'}
 				</button>
 			</form>
 
 			{error && (
-				<div className="mb-4 p-3 rounded-lg border border-amber-400/40 text-sm whitespace-pre-wrap">
+				<div className="mb-4 p-3 rounded-lg border border-amber-300 dark:border-amber-400/40 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 text-sm whitespace-pre-wrap">
 					{error}
 				</div>
 			)}

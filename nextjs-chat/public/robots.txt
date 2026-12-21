@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mdocui.vercel.app/sitemap.xml
+Sitemap: https://mdocui.js.org/sitemap.xml

@@ -11,6 +11,10 @@ mdocUI lets LLMs write natural markdown and drop interactive UI components in th
 - @mdocui/core: Streaming parser, component registry, system prompt generator
 - @mdocui/react: React renderer, 24 theme-neutral components, useRenderer hook
 - @mdocui/cli: Project scaffolder, preview server, prompt generator
+- @mdocui/web-components: <mdoc-ui> custom element for any framework or none
+- @mdocui/ai-sdk: MdocMessage for Vercel AI SDK useChat
+- @mdocui/ag-ui: Stream AG-UI agent runs into a renderer
+- @mdocui/langchain: Stream LangChain and LangGraph output
 
 ## Key Concepts
 
@@ -47,10 +51,10 @@ Content: callout, badge, image, code-block, link
 
 ## Links
 
-- Homepage: https://mdocui.vercel.app
+- Homepage: https://mdocui.js.org
 - Documentation: https://mdocui.github.io
 - GitHub: https://github.com/mdocui/mdocui
 - npm: https://www.npmjs.com/org/mdocui
 - SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
-- Live Demos: https://mdocui.vercel.app/demo
-- Playground: https://mdocui.vercel.app/playground
+- Live Demos: https://mdocui.js.org/demo
+- Playground: https://mdocui.js.org/playground

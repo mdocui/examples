@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: 'Playground: mdocUI',
 		description: 'Interactive playground for Markdoc generative UI components. Write markup, see it render live.',
-		url: 'https://mdocui.vercel.app/playground',
+		url: 'https://mdocui.js.org/playground',
 		images: [{ url: 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png', width: 1200, height: 670, alt: 'mdocUI Playground' }],
 	},
 	twitter: {

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 
-const baseUrl = 'https://mdocui.vercel.app'
+const baseUrl = 'https://mdocui.js.org'
 
 // Kept next to the routes rather than as a static file in public/, so adding a
 // page here is one edit instead of two, and lastmod tracks the build.

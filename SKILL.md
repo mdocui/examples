@@ -379,4 +379,4 @@ renderProse={(text, key) => {
 - npm: https://www.npmjs.com/org/mdocui
 - Docs: https://mdocui.github.io
 - Examples: https://github.com/mdocui/examples
-- Live Demo: https://mdocui.vercel.app
+- Live Demo: https://mdocui.js.org

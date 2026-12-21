@@ -1,7 +1,21 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { CopyButton } from './copy-button'
 import { demos } from '@/lib/demos'
+
+function MdocLogo({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
+	const textSize = size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-xl'
+	return (
+		<span
+			aria-label="mdocUI"
+			className={`inline-flex items-baseline gap-2.5 font-semibold tracking-tight select-none ${textSize}`}
+		>
+			<span className="font-mono font-bold text-zinc-950 dark:text-white">{'{%'}</span>
+			<span className="text-zinc-700 dark:text-zinc-200">
+				mdoc<span className="text-zinc-400 dark:text-zinc-400">UI</span>
+			</span>
+		</span>
+	)
+}
 
 const installCmd = 'pnpm add @mdocui/core @mdocui/react'
 
@@ -155,30 +169,25 @@ const codeLines = [
 export default function Home() {
 	return (
 		<div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
-			{/* Hero: always dark for logo visibility */}
-			<div className="bg-zinc-950 text-zinc-100 overflow-x-clip">
+			{/* Hero */}
+			<div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/80 dark:border-zinc-800/80 overflow-x-clip">
 			<section className="relative px-6 pt-20 pb-24 flex flex-col items-center text-center max-w-4xl mx-auto">
 				<div className="flex flex-col items-center w-full">
 					{/* Gradient glow behind heading */}
-					<div className="absolute top-16 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+					<div className="absolute top-16 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/15 dark:bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
-					<Image
-						src="https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png"
-						alt="mdocUI logo"
-						width={300}
-						height={80}
-						className="mb-8 relative"
-						unoptimized
-					/>
+					<div className="mb-8 relative">
+						<MdocLogo size="lg" />
+					</div>
 					<h1 className="relative text-4xl sm:text-5xl font-bold tracking-tight mb-4">
 						Generative UI for LLMs
 					</h1>
-					<p className="text-lg text-zinc-400 max-w-2xl mb-10 leading-relaxed">
+					<p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-10 leading-relaxed">
 						LLMs write markdown and drop interactive UI components in the same stream: charts, buttons, forms, tables, cards. No custom DSL, no JSON blocks.
 					</p>
 
 					<div className="relative inline-block w-full max-w-lg">
-						<pre className="bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm font-mono text-zinc-300 pr-12 overflow-x-auto">
+						<pre className="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-4 py-3 text-sm font-mono text-zinc-800 dark:text-zinc-300 pr-12 overflow-x-auto">
 							{installCmd}
 						</pre>
 						<CopyButton text={installCmd} />
@@ -204,7 +213,7 @@ export default function Home() {
 							href="https://mdocui.github.io"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="px-5 sm:px-6 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium hover:border-zinc-500 hover:text-zinc-100 transition-colors"
+							className="px-5 sm:px-6 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
 						>
 							Documentation
 						</a>
@@ -212,7 +221,7 @@ export default function Home() {
 							href="https://github.com/mdocui/mdocui"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="px-5 sm:px-6 py-3 rounded-lg border border-zinc-700 text-zinc-300 text-sm font-medium hover:border-zinc-500 hover:text-zinc-100 transition-colors"
+							className="px-5 sm:px-6 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
 						>
 							GitHub
 						</a>
@@ -413,7 +422,7 @@ export default function Home() {
 						},
 						{
 							q: 'Is it production ready?',
-							a: 'mdocUI is in alpha (0.6.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
+							a: 'mdocUI is in beta (0.9.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
 						},
 						{
 							q: 'How does streaming work?',
@@ -437,29 +446,23 @@ export default function Home() {
 				</div>
 			</section>
 
-			{/* Footer: always dark */}
-			<footer className="bg-zinc-950 text-zinc-100 border-t border-zinc-800 px-6 py-12">
+			{/* Footer */}
+			<footer className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-t border-zinc-200 dark:border-zinc-800 px-6 py-12">
 				<div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
 					<div className="flex items-center gap-3">
-						<Image
-							src="https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png"
-							alt="mdocUI"
-							width={140}
-							height={38}
-							unoptimized
-						/>
+						<MdocLogo size="sm" />
 					</div>
-					<nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-zinc-500">
-						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">GitHub</a>
-						<a href="https://www.npmjs.com/org/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">npm</a>
-						<a href="https://mdocui.github.io" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">Documentation</a>
-						<Link href="/demo" className="hover:text-zinc-300 transition-colors">Live Demo</Link>
-						<a href="https://github.com/mdocui/mdocui/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300 transition-colors">SKILL.md</a>
+					<nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-zinc-600 dark:text-zinc-500">
+						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">GitHub</a>
+						<a href="https://www.npmjs.com/org/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">npm</a>
+						<a href="https://mdocui.github.io" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Documentation</a>
+						<Link href="/demo" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Live Demo</Link>
+						<a href="https://github.com/mdocui/mdocui/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">SKILL.md</a>
 					</nav>
 				</div>
-				<p className="text-center text-xs text-zinc-600 mt-8">
+				<p className="text-center text-xs text-zinc-500 dark:text-zinc-600 mt-8">
 					MIT License &middot; Built by{' '}
-					<a href="https://github.com/pnutmath" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-400 transition-colors">
+					<a href="https://github.com/pnutmath" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-800 dark:hover:text-zinc-400 transition-colors">
 						pnutmath
 					</a>
 				</p>

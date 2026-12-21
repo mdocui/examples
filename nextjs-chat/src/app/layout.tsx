@@ -3,7 +3,7 @@ import './globals.css'
 import { ThemeProvider } from './theme-provider'
 import { Nav } from './nav'
 
-const baseUrl = 'https://mdocui.vercel.app'
+const baseUrl = 'https://mdocui.js.org'
 const ogImage = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 							'@type': 'SoftwareSourceCode',
 							name: 'mdocUI',
 							description: 'Generative UI library for LLMs using Markdoc tag syntax inline with markdown prose.',
-							url: 'https://mdocui.vercel.app',
+							url: 'https://mdocui.js.org',
 							codeRepository: 'https://github.com/mdocui/mdocui',
 							programmingLanguage: 'TypeScript',
 							license: 'https://opensource.org/licenses/MIT',
@@ -66,9 +66,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 								{ '@type': 'Question', name: 'Which LLM providers does it work with?', acceptedAnswer: { '@type': 'Answer', text: 'Any provider that streams text: OpenAI, Anthropic, Google, Mistral, local models, or any custom API. mdocUI parses the output, it doesn\'t care where it comes from.' } },
 								{ '@type': 'Question', name: 'Do I need to train the model on the syntax?', acceptedAnswer: { '@type': 'Answer', text: 'No. Markdoc {% %} syntax is already in most LLM training data (Stripe docs, Cloudflare docs). Just include the auto-generated system prompt from generatePrompt() and models write it correctly.' } },
 								{ '@type': 'Question', name: 'Can I use my own components?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Pass a components prop to the Renderer with your own React components (shadcn, Radix, custom). You can override any of the 24 built-in components or add new ones.' } },
-								{ '@type': 'Question', name: 'Is it production ready?', acceptedAnswer: { '@type': 'Answer', text: 'mdocUI is in alpha (0.6.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.' } },
+								{ '@type': 'Question', name: 'Is it production ready?', acceptedAnswer: { '@type': 'Answer', text: 'mdocUI is in beta (0.9.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.' } },
 								{ '@type': 'Question', name: 'How does streaming work?', acceptedAnswer: { '@type': 'Answer', text: 'The parser processes tokens character-by-character using a state machine. As soon as {% is detected, it switches from prose mode to tag mode. No buffering, no regex, no lookahead: components appear the moment the closing tag arrives.' } },
-								{ '@type': 'Question', name: 'What frameworks are supported?', acceptedAnswer: { '@type': 'Answer', text: '@mdocui/core is framework-agnostic. @mdocui/react is the first renderer. Vue and Svelte renderers are on the roadmap.' } },
+								{ '@type': 'Question', name: 'What frameworks are supported?', acceptedAnswer: { '@type': 'Answer', text: '@mdocui/core is framework-agnostic. @mdocui/react renders in React, and @mdocui/web-components gives a <mdoc-ui> element for any framework or none. Vue and Svelte renderers are on the roadmap.' } },
 							],
 						}),
 					}}

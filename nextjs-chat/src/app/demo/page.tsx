@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: 'Demos | mdocUI',
 		description,
-		url: 'https://mdocui.vercel.app/demo',
+		url: 'https://mdocui.js.org/demo',
 		images: [{ url: image, width: 1200, height: 670, alt: 'mdocUI Demos' }],
 	},
 	twitter: { card: 'summary_large_image', title: 'Demos | mdocUI', description, images: [image] },
