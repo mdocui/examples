@@ -422,7 +422,7 @@ export default function Home() {
 						},
 						{
 							q: 'Is it production ready?',
-							a: 'mdocUI is in beta (0.9.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
+							a: 'mdocUI is in beta (0.10.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
 						},
 						{
 							q: 'How does streaming work?',

@@ -9,7 +9,7 @@ import { useMemo } from 'react'
 import { StreamingParser } from '@mdocui/core'
 import { Renderer } from '@mdocui/react'
 import type { ActionEvent } from '@mdocui/core'
-import { handleComponentError, knownTags, rendererClassNames, renderProse } from '@/lib/mdocui'
+import { handleComponentError, parserOptions, rendererClassNames, renderProse } from '@/lib/mdocui'
 
 interface MdocMessageProps {
 	content: string
@@ -18,7 +18,7 @@ interface MdocMessageProps {
 
 export function MdocMessage({ content, onAction }: MdocMessageProps) {
 	const nodes = useMemo(() => {
-		const parser = new StreamingParser({ knownTags })
+		const parser = new StreamingParser(parserOptions)
 		parser.write(content)
 		parser.flush()
 		return parser.getNodes()

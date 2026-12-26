@@ -43,7 +43,7 @@ Open http://localhost:3000
 
 Visit `/playground` in the running app to experiment with mdocUI tags interactively.
 
-### Built on mdocUI 0.9
+### Built on mdocUI 0.10
 
 - **`component()`**: custom or restyled components are a list passed to `useRenderer({ components })` and `<Renderer components={components} />`; the built-ins are always included
 - **`createRegistry()`**: the built-ins plus your definitions, for `generatePrompt(registry, options)`

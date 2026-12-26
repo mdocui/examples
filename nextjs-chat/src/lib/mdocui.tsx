@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Shared mdocUI primitives: known tags, classNames, prose renderer.
+ * Shared mdocUI primitives: parser options, classNames, prose renderer.
  * Import from here so every part of the app uses the same configuration.
  */
 
@@ -9,9 +9,10 @@ import { createRegistry } from '@mdocui/core'
 import { SimpleMarkdown } from '@mdocui/react'
 import type { ComponentErrorEvent } from '@mdocui/react'
 
-// ── Known tags ──────────────────────────────────────────────────────────────
+// ── Parser options ──────────────────────────────────────────────────────────
 // For a standalone StreamingParser; useRenderer works these out itself.
-export const knownTags = createRegistry().knownTags()
+const registry = createRegistry()
+export const parserOptions = { knownTags: registry.knownTags(), voidTags: registry.voidTags() }
 
 // ── classNames ──────────────────────────────────────────────────────────────
 // Tailwind overrides for default component inline styles.
