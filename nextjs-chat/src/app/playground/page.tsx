@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { StreamingParser } from '@mdocui/core'
 import { Renderer } from '@mdocui/react'
-import { knownTags, renderProse } from '@/lib/mdocui'
+import { parserOptions, renderProse } from '@/lib/mdocui'
 
 const defaultMarkup = `## Store Dashboard: March 2026
 
@@ -88,7 +88,7 @@ export default function Playground() {
 
 	const { nodes, meta, nodeCount, errors } = useMemo(() => {
 		try {
-			const parser = new StreamingParser({ knownTags })
+			const parser = new StreamingParser(parserOptions)
 			parser.write(debouncedContent)
 			parser.flush()
 			const parsed = parser.getNodes()
