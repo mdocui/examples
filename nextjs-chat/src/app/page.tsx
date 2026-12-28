@@ -204,6 +204,7 @@ const faqs: FaqItem[] = [
 export default function Home() {
 	return (
 		<div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+			<main>
 			{/* Hero */}
 			<div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/80 dark:border-zinc-800/80 overflow-x-clip">
 			<section className="relative px-6 pt-20 pb-24 flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -230,10 +231,10 @@ export default function Home() {
 
 					<div className="flex items-center justify-center gap-4 mt-6 mb-2">
 						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer">
-							<img src="https://img.shields.io/github/stars/mdocui/mdocui?style=social" alt="GitHub stars" className="h-5" />
+							<img src="https://img.shields.io/github/stars/mdocui/mdocui?style=social" alt="GitHub stars" width={82} height={20} className="h-5 w-auto" />
 						</a>
 						<a href="https://www.npmjs.com/package/@mdocui/core" target="_blank" rel="noopener noreferrer">
-							<img src="https://img.shields.io/npm/v/@mdocui/core?label=npm&color=blue" alt="npm version" className="h-5" />
+							<img src="https://img.shields.io/npm/v/@mdocui/core?label=npm&color=blue" alt="npm version" width={88} height={20} className="h-5 w-auto" />
 						</a>
 					</div>
 
@@ -359,9 +360,9 @@ export default function Home() {
 							<div className="flex items-center gap-3 flex-wrap">
 								{pkg.badge ? (
 									<>
-										<img src={pkg.badge} alt={`${pkg.name} version`} className="h-5" />
+										<img src={pkg.badge} alt={`${pkg.name} version`} width={88} height={20} className="h-5 w-auto" />
 										{pkg.downloads && (
-											<img src={pkg.downloads} alt={`${pkg.name} downloads`} className="h-5" />
+											<img src={pkg.downloads} alt={`${pkg.name} downloads`} width={144} height={20} className="h-5 w-auto" />
 										)}
 									</>
 								) : (
@@ -442,6 +443,8 @@ export default function Home() {
 				<h2 className="text-2xl font-bold text-center mb-12">Frequently Asked Questions</h2>
 				<Faq items={faqs} />
 			</section>
+
+			</main>
 
 			{/* Footer */}
 			<footer className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-t border-zinc-200 dark:border-zinc-800 px-6 py-12">

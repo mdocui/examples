@@ -49,7 +49,7 @@ try {
 	rmSync(out, { recursive: true, force: true })
 	mkdirSync(out, { recursive: true })
 	for (const { slug, text } of pages) writeFileSync(join(out, `${slug}.md`), text)
-	writeFileSync(join(out, 'pages.json'), JSON.stringify(pages.map(({ slug, title }) => ({ slug, title }))))
+	writeFileSync(join(out, 'pages.json'), JSON.stringify(pages))
 	console.log(`docs: ${pages.length} pages`)
 } catch (error) {
 	if (!existsSync(join(out, 'pages.json'))) throw error

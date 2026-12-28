@@ -101,7 +101,7 @@ export default function Playground() {
 	}, [debouncedContent])
 
 	return (
-		<div className="h-[calc(100vh-3.5rem)] flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+		<main className="h-[calc(100vh-3.5rem)] flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
 			<div className="flex items-center justify-between px-6 py-2 border-b border-zinc-200 dark:border-zinc-800">
 				<h1 className="text-sm font-semibold">mdocUI playground</h1>
 				<div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-500">
@@ -118,6 +118,7 @@ export default function Playground() {
 						Markup
 					</div>
 					<textarea
+						aria-label="Markup"
 						value={content}
 						onChange={(e) => handleChange(e.target.value)}
 						spellCheck={false}
@@ -150,6 +151,6 @@ export default function Playground() {
 					Documentation
 				</Link>
 			</div>
-		</div>
+		</main>
 	)
 }

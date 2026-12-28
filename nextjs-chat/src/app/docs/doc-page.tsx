@@ -1,12 +1,10 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { marked, type Tokens } from 'marked'
 import type { Metadata } from 'next'
 import pages from '../../../public/docs/pages.json'
 import { pageMetadata } from '@/lib/metadata'
 import { Block } from '../doc'
 
-const read = (slug: string) => readFileSync(join(process.cwd(), 'public/docs', `${slug}.md`), 'utf8')
+const read = (slug: string) => pages.find((page) => page.slug === slug)?.text ?? ''
 
 // A page without an entry here uses its first paragraph.
 const descriptions: Record<string, string> = {
