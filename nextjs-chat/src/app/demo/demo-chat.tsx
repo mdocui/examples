@@ -117,7 +117,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 
 			isLoadingRef.current = false
 			setIsLoading(false)
-			inputRef.current?.focus()
+			inputRef.current?.focus({ preventScroll: true })
 		},
 		[demo.slug, push, done, reset, scrollToBottom],
 	)
@@ -157,10 +157,31 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 		setShowPane(false)
 	}, [reset])
 
+	const [fullScreen, setFullScreen] = useState(false)
+	useEffect(() => {
+		if (!fullScreen) return
+		const onKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') setFullScreen(false)
+		}
+		document.addEventListener('keydown', onKeyDown)
+		document.documentElement.style.overflow = 'hidden'
+		return () => {
+			document.removeEventListener('keydown', onKeyDown)
+			document.documentElement.style.overflow = ''
+		}
+	}, [fullScreen])
+
 	const isEmpty = completedMessages.length === 0 && !showPane
 
 	return (
-		<div className="h-[calc(100vh-3.5rem)] flex flex-col bg-zinc-50 dark:bg-zinc-950">
+		<section
+			aria-label={`${demo.name} chat`}
+			className={`flex flex-col overflow-hidden bg-zinc-50 dark:bg-zinc-950 ${
+				fullScreen
+					? 'fixed inset-0 z-[60]'
+					: 'h-[70vh] min-h-[32rem] rounded-xl border border-zinc-200 dark:border-zinc-800'
+			}`}
+		>
 			{/* Header */}
 			<div className="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
 				<div className="max-w-3xl mx-auto px-6 py-3 flex items-center justify-between">
@@ -169,16 +190,16 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 							{demo.letter}
 						</div>
 						<div>
-							<h1 className="text-sm font-semibold">{demo.name}</h1>
-							<p className="text-zinc-400 dark:text-zinc-600 text-[11px]">{demo.tagline}</p>
+							<p className="text-sm font-semibold">{demo.name}</p>
+							<p className="hidden sm:block text-zinc-400 dark:text-zinc-600 text-[11px]">{demo.tagline}</p>
 						</div>
 					</div>
-					<div className="flex items-center gap-3">
+					<div className="flex items-center gap-1 sm:gap-3">
 						{!isEmpty && (
 							<button
 								type="button"
 								onClick={handleNewChat}
-								className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+								className="flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
 							>
 								<svg
 									width="14"
@@ -196,24 +217,13 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 								New chat
 							</button>
 						)}
-						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer">
-							<img
-								src="https://img.shields.io/github/stars/mdocui/mdocui?style=social"
-								alt="GitHub stars"
-								className="h-5"
-							/>
-						</a>
-						<a
-							href="https://www.npmjs.com/package/@mdocui/core"
-							target="_blank"
-							rel="noopener noreferrer"
+						<button
+							type="button"
+							onClick={() => setFullScreen(!fullScreen)}
+							className="whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
 						>
-							<img
-								src="https://img.shields.io/npm/v/@mdocui/core?label=npm&color=blue"
-								alt="npm version"
-								className="h-5"
-							/>
-						</a>
+							{fullScreen ? 'Exit full screen' : 'Full screen'}
+						</button>
 					</div>
 				</div>
 			</div>
@@ -222,13 +232,10 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 			<div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto">
 				<div className="max-w-3xl mx-auto px-6 py-6 space-y-5">
 					{isEmpty && (
-						<div className="flex flex-col items-center justify-center py-24 text-center">
+						<div className="flex flex-col items-center justify-center py-10 text-center">
 							<div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg mb-6">
 								{demo.letter}
 							</div>
-							<h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
-								Welcome to {demo.name}
-							</h2>
 							<p className="text-zinc-500 dark:text-zinc-500 text-sm max-w-md">{demo.welcome}</p>
 						</div>
 					)}
@@ -302,12 +309,14 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 							ref={inputRef}
 							value={input}
 							onChange={(e) => setInput(e.target.value)}
+							aria-label="Message"
 							placeholder={demo.placeholder}
 							disabled={isLoading}
 							className="flex-1 px-4 py-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all disabled:opacity-50 placeholder:text-zinc-400"
 						/>
 						<button
 							type="submit"
+							aria-label="Send"
 							disabled={isLoading || !input.trim()}
 							className="p-3 rounded-xl bg-blue-600 text-white hover:bg-blue-500 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
 						>
@@ -326,38 +335,9 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 							</svg>
 						</button>
 					</form>
-					<p className="text-center text-[10px] text-zinc-400 dark:text-zinc-600 pb-2">
-						Powered by{' '}
-						<a
-							href="https://github.com/mdocui/mdocui"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="underline hover:text-zinc-600 dark:hover:text-zinc-300"
-						>
-							mdocUI
-						</a>
-						{' · '}
-						<a
-							href="https://mdocui.github.io"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="underline hover:text-zinc-600 dark:hover:text-zinc-300"
-						>
-							Documentation
-						</a>
-						{' · '}
-						<a
-							href="https://www.npmjs.com/org/mdocui"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="underline hover:text-zinc-600 dark:hover:text-zinc-300"
-						>
-							npm
-						</a>
-					</p>
 				</div>
 			</div>
-		</div>
+		</section>
 	)
 }
 

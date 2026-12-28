@@ -10,10 +10,15 @@
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/react": "^4.0.217",
     "@anthropic-ai/sdk": "^1.21.0",
+    "@mdocui/ai-sdk": "^0.10.0",
     "@mdocui/core": "^0.10.0",
     "@mdocui/react": "^0.10.0",
     "@mdocui/web-components": "^0.10.0",
+    "ai": "^7.1.21",
     "next": "16.5.3",
     "openai": "^7.74.1",
     "react": "^19.3.1",

@@ -92,16 +92,7 @@ export default function WebComponentDemo() {
 	}, [send])
 
 	return (
-		<div className="max-w-3xl mx-auto px-4 py-8">
-			<header className="mb-6">
-				<h1 className="text-xl font-semibold">ShopMetrics, rendered by a custom element</h1>
-				<p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
-					Same API route and same markup as{' '}
-					<a href="/demo/ecommerce-react" className="underline">the React demo</a>. The output here
-					is built by <code>&lt;mdoc-ui&gt;</code> with no React components involved.
-				</p>
-			</header>
-
+		<section aria-label="Live demo" className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-5">
 			<div className="flex flex-wrap gap-2 mb-4">
 				{SUGGESTIONS.map((s) => (
 					<button
@@ -126,6 +117,7 @@ export default function WebComponentDemo() {
 				<input
 					value={input}
 					onChange={(e) => setInput(e.target.value)}
+					aria-label="Message"
 					placeholder="Ask about your store"
 					disabled={loading || !ready}
 					className="flex-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
@@ -151,6 +143,6 @@ export default function WebComponentDemo() {
 
 			{/* @ts-expect-error custom element */}
 			<mdoc-ui ref={hostRef} className="block" />
-		</div>
+		</section>
 	)
 }

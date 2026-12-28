@@ -57,4 +57,5 @@ Content: callout, badge, image, code-block, link
 - npm: https://www.npmjs.com/org/mdocui
 - SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
 - Live Demos: https://mdocui.dev/demo
+- Vercel AI SDK example: https://mdocui.dev/examples/vercel-ai-sdk-generative-ui
 - Playground: https://mdocui.dev/playground
