@@ -2,31 +2,18 @@ import type { Metadata } from 'next'
 import './globals.css'
 import { ThemeProvider } from './theme-provider'
 import { Nav } from './nav'
-
-const baseUrl = 'https://mdocui.dev'
-const ogImage = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
+import { pageMetadata } from '@/lib/metadata'
 
 export const metadata: Metadata = {
-	title: 'mdocUI: Generative UI for LLMs',
-	description: 'LLMs write markdown and drop interactive UI components in the same stream: charts, buttons, forms, tables, cards.',
-	metadataBase: new URL(baseUrl),
-	alternates: { canonical: '/' },
+	...pageMetadata({
+		path: '/',
+		title: 'mdocUI: Generative UI for LLMs',
+		description: 'LLMs write markdown and drop interactive UI components in the same stream: charts, buttons, forms, tables, cards.',
+		image: 'home',
+	}),
+	metadataBase: new URL('https://mdocui.dev'),
 	verification: { google: '6MG3jeWbvae56OyIAsfZ-_NkA9-36jpv5v8IqBK-dLA' },
 	icons: { icon: '/favicon.ico', apple: '/favicon.png' },
-	openGraph: {
-		title: 'mdocUI: Generative UI for LLMs',
-		description: 'LLMs write markdown and drop interactive UI components in the same stream using Markdoc syntax.',
-		url: baseUrl,
-		siteName: 'mdocUI',
-		type: 'website',
-		images: [{ url: ogImage, width: 1200, height: 670, alt: 'mdocUI: Generative UI for LLMs' }],
-	},
-	twitter: {
-		card: 'summary_large_image',
-		title: 'mdocUI: Generative UI for LLMs',
-		description: 'LLMs write markdown and drop interactive UI components in the same stream using Markdoc syntax.',
-		images: [ogImage],
-	},
 	keywords: ['mdocUI', 'generative UI', 'LLM', 'Markdoc', 'React', 'streaming', 'AI components', 'TypeScript'],
 }
 

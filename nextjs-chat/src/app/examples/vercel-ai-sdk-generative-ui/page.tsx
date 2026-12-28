@@ -1,34 +1,19 @@
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { pageMetadata } from '@/lib/metadata'
+import { source } from '@/lib/source'
 import { Block, Code, Heading, linkClass } from '../../doc'
 import { Faq } from '../../faq'
 import { Chat } from './chat'
 
-const path = '/examples/vercel-ai-sdk-generative-ui'
-const title = 'Vercel AI SDK Generative UI Example with useChat | mdocUI'
-const description =
-	'A working generative UI example for the Vercel AI SDK. The model writes markdown and UI components in one text stream, and useChat renders them as they arrive.'
-const image = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
-
 export const dynamic = 'force-static'
 
-export const metadata: Metadata = {
-	title,
-	description,
-	alternates: { canonical: path },
-	openGraph: {
-		title,
-		description,
-		url: `https://mdocui.dev${path}`,
-		images: [{ url: image, width: 1200, height: 670, alt: 'mdocUI' }],
-	},
-	twitter: { card: 'summary_large_image', title, description, images: [image] },
-}
+export const metadata = pageMetadata({
+	path: '/examples/vercel-ai-sdk-generative-ui',
+	title: 'Vercel AI SDK Generative UI Example with useChat | mdocUI',
+	description:
+		'A working generative UI example for the Vercel AI SDK. The model writes markdown and UI components in one text stream, and useChat renders them as they arrive.',
+})
 
-// The page shows the files the demo runs, read at build time.
-const source = (file: string) => readFileSync(join(process.cwd(), 'src/app', file), 'utf8').replaceAll('\t', '  ')
 const route = source('api/chat/ai-sdk/route.ts')
 const chat = source('examples/vercel-ai-sdk-generative-ui/chat.tsx')
 

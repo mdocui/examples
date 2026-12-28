@@ -4,3 +4,6 @@
 .open-next/
 .wrangler/
 .dev.vars*
+
+# Synced from mdocui/mdocui.github.io by scripts/sync-docs.mjs
+/public/docs/

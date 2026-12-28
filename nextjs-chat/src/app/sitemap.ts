@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import docs from '../../public/docs/pages.json'
 
 const baseUrl = 'https://mdocui.dev'
 
@@ -14,7 +15,10 @@ const routes: { path: string; priority: number }[] = [
 	{ path: '/demo/trip', priority: 0.8 },
 	{ path: '/demo/code', priority: 0.8 },
 	{ path: '/examples/vercel-ai-sdk-generative-ui', priority: 0.8 },
+	{ path: '/examples/ag-ui-generative-ui', priority: 0.8 },
+	{ path: '/examples/langgraph-generative-ui', priority: 0.8 },
 	{ path: '/playground', priority: 0.8 },
+	...docs.map(({ slug }) => ({ path: slug === 'index' ? '/docs' : `/docs/${slug}`, priority: 0.8 })),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

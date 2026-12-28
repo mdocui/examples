@@ -52,10 +52,13 @@ Content: callout, badge, image, code-block, link
 ## Links
 
 - Homepage: https://mdocui.dev
-- Documentation: https://mdocui.github.io
+- Documentation: https://mdocui.dev/docs
+- Documentation as Markdown: https://mdocui.dev/docs/index.md (every docs page has a .md version, such as https://mdocui.dev/docs/quick-start.md)
 - GitHub: https://github.com/mdocui/mdocui
 - npm: https://www.npmjs.com/org/mdocui
 - SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
 - Live Demos: https://mdocui.dev/demo
 - Vercel AI SDK example: https://mdocui.dev/examples/vercel-ai-sdk-generative-ui
+- AG-UI example: https://mdocui.dev/examples/ag-ui-generative-ui
+- LangGraph example: https://mdocui.dev/examples/langgraph-generative-ui
 - Playground: https://mdocui.dev/playground

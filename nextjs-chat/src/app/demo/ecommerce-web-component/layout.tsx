@@ -1,18 +1,14 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
+import { pageMetadata } from '@/lib/metadata'
 import { Block, Code, Heading, linkClass } from '../../doc'
 import { Faq } from '../../faq'
 
-const title = 'Generative UI web component demo | mdocUI'
-const description =
-	'Render streamed model output as charts, tables and buttons with the <mdoc-ui> custom element. Works in any framework, or none.'
-
-export const metadata: Metadata = {
-	title,
-	description,
-	alternates: { canonical: '/demo/ecommerce-web-component' },
-	openGraph: { title, description, url: 'https://mdocui.dev/demo/ecommerce-web-component' },
-}
+export const metadata = pageMetadata({
+	path: '/demo/ecommerce-web-component',
+	title: 'Generative UI web component demo | mdocUI',
+	description:
+		'Render streamed model output as charts, tables and buttons with the <mdoc-ui> custom element. Works in any framework, or none.',
+})
 
 const usage = `<mdoc-ui></mdoc-ui>
 

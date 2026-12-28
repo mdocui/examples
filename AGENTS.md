@@ -26,6 +26,10 @@ pnpm dev
 - `public/demos/`: gallery screenshots
 - `src/app/demo/ecommerce-web-component/page.tsx`: the same chat rendered by the `<mdoc-ui>` custom element
 - `src/app/examples/vercel-ai-sdk-generative-ui/`: Vercel AI SDK example page; it prints its own `chat.tsx` and `src/app/api/chat/ai-sdk/route.ts`
+- `src/app/examples/ag-ui-generative-ui/`, `src/app/examples/langgraph-generative-ui/`: agent examples; each prints its own `agent.ts` and API route, and shares `src/app/examples/agent-chat.tsx`
+- `scripts/sync-docs.mjs`: runs before `dev` and `build`, pulls `index.md` from `mdocui/mdocui.github.io` and splits it into `public/docs/` (not in git). Edit the docs in that repo
+- `src/app/docs/`: renders those files; each is also served as Markdown at `/docs/<page>.md`
+- `src/lib/metadata.ts`: title, description, canonical and share image for every page; images are in `public/og/`
 - `src/app/globals.css`: chart/progress color overrides via data-* attributes
 - `src/app/theme-provider.tsx`: light/dark theme context with localStorage persistence
 
@@ -47,4 +51,4 @@ Always use `pnpm publish` not `npm publish` for the library packages. See AGENTS
 - GitHub: https://github.com/mdocui/mdocui
 - Skill file: https://github.com/mdocui/mdocui/blob/main/SKILL.md
 - npm: https://www.npmjs.com/org/mdocui
-- Docs: https://mdocui.github.io
+- Docs: https://mdocui.dev/docs
