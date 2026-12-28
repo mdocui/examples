@@ -1,14 +1,14 @@
 import Link from 'next/link'
 import { demos, demoSlugs } from '@/lib/demos'
 import { pageMetadata } from '@/lib/metadata'
-import { Heading, linkClass } from '../doc'
+import { Code, Heading, linkClass } from '../doc'
 import { Faq } from '../faq'
 
 export const metadata = pageMetadata({
 	path: '/demo',
 	title: 'Generative UI Examples | mdocUI',
 	description:
-		'Working generative UI examples you can try: dashboards, booking forms, trip plans, and chats built with the Vercel AI SDK, AG-UI and LangGraph, each with its code.',
+		'Generative UI examples you can try: dashboards, booking forms, trip plans, and chats built with the Vercel AI SDK, AG-UI and LangGraph. All with code.',
 })
 
 const examples = [
@@ -101,6 +101,31 @@ export default function DemoGallery() {
 					</li>
 				))}
 			</ul>
+
+			<Heading>How the demos work</Heading>
+			<div className="max-w-2xl space-y-4">
+				<p>
+					Your question goes to an API route with a system prompt that lists the components the model may
+					use. The model answers in markdown and writes a tag such as{' '}
+					<Code>{'{% chart type="bar" labels=["Oct","Nov"] values=[41,48] /%}'}</Code> where a chart helps.
+					The page parses the reply as it streams, so text and components appear in order, before the
+					answer is finished.
+				</p>
+				<p>
+					Buttons and forms continue the chat. Clicking a follow-up button sends its label as your next
+					message, and submitting a form sends the values you filled in.
+				</p>
+				<p>
+					The five React demos share one route and differ only in their prompt. The web component demo uses
+					that route too, with a custom element in place of React. In the Vercel AI SDK, AG-UI and LangGraph
+					examples the model first calls a tool to get the sales figures, then answers from them. Start with
+					the one closest to your stack, or read the{' '}
+					<Link className={linkClass} href="/docs/quick-start">
+						quick start
+					</Link>{' '}
+					to add this to an app you already have.
+				</p>
+			</div>
 
 			<Heading>FAQ</Heading>
 			<Faq items={faqs} />

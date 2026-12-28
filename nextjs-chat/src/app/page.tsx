@@ -308,7 +308,7 @@ export default function Home() {
 						<div className="p-4 font-mono text-xs sm:text-sm leading-6 sm:leading-7 overflow-x-auto">
 							{codeLines.map((line, i) => (
 								<div key={i} className="flex whitespace-nowrap">
-									<span className="select-none w-6 sm:w-8 text-right mr-3 sm:mr-4 text-zinc-400 dark:text-zinc-600 text-xs leading-6 sm:leading-7">{i + 1}</span>
+									<span aria-hidden="true" className="select-none w-6 sm:w-8 text-right mr-3 sm:mr-4 text-zinc-400 dark:text-zinc-600 text-xs leading-6 sm:leading-7">{i + 1}</span>
 									<span>
 										{line.parts.map((part, j) => (
 											<span key={j} className={part.color}>{part.value}</span>

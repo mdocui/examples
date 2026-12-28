@@ -79,6 +79,29 @@ export default function WebComponentDemoLayout({ children }: { children: React.R
 				list every property and event.
 			</p>
 
+			<Heading>What the element does</Heading>
+			<ul className="list-disc space-y-2 pl-5">
+				<li>
+					<Code>push(chunk)</Code> adds the next piece of a reply and <Code>done()</Code> closes it. For a
+					reply you already have, set <Code>markup</Code> instead.
+				</li>
+				<li>
+					Only the end of the answer is drawn again as text arrives, so a field someone is typing in keeps
+					its focus and value.
+				</li>
+				<li>
+					Clicks and form submits fire <Code>mdocui:action</Code>. The event bubbles, so one listener on the
+					page can handle every answer.
+				</li>
+				<li>
+					If a component fails, the element fires <Code>mdocui:error</Code>, skips that component and still
+					draws the rest.
+				</li>
+				<li>
+					Text is never inserted as HTML, and <Code>javascript:</Code> links are shown as plain text.
+				</li>
+			</ul>
+
 			<Heading>FAQ</Heading>
 			<Faq items={faqs} />
 

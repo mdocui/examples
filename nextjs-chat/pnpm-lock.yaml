@@ -93,6 +93,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      turndown:
+        specifier: ^7.2.5
+        version: 7.2.5
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -1077,6 +1080,9 @@ packages:
 
   '@mdocui/web-components@0.10.0':
     resolution: {integrity: sha512-2mWVHrj7+vX2EU76F2wpkdfVNu+Kdd5raeZ3TviYkcp/HREWPJXeJ9bkqMyt2YkT0oDo/ph0GuaWNwi69M2u8Q==}
+
+  '@mixmark-io/domino@2.3.0':
+    resolution: {integrity: sha512-O6F8Yv5+hw4yegCsSNg52Jc7r3JSL1S5ZnO6uY5AHtEMz0ujWQOwpT43l0TAzW/HoK3HokTsZD32fPqnDl0l7w==}
 
   '@next/env@16.5.3':
     resolution: {integrity: sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==}
@@ -2610,6 +2616,10 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
+  turndown@7.2.5:
+    resolution: {integrity: sha512-EKZvCCFHh8sWttpAMs10U6niZFJ2cpz8LkCPlylxoG4JcHF50J7EHnnBW3AY1qXtUMu7kDjCp7dnggB1sIbqEQ==}
+    engines: {node: '>=18', npm: '>=9'}
+
   type-is@2.1.0:
     resolution: {integrity: sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA==}
     engines: {node: '>= 18'}
@@ -3879,6 +3889,8 @@ snapshots:
   '@mdocui/web-components@0.10.0':
     dependencies:
       '@mdocui/core': 0.10.0
+
+  '@mixmark-io/domino@2.3.0': {}
 
   '@next/env@16.5.3': {}
 
@@ -5319,6 +5331,10 @@ snapshots:
   ts-tqdm@0.8.6: {}
 
   tslib@2.9.1: {}
+
+  turndown@7.2.5:
+    dependencies:
+      '@mixmark-io/domino': 2.3.0
 
   type-is@2.1.0:
     dependencies:

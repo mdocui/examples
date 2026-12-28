@@ -8,13 +8,13 @@ mdocUI lets LLMs write natural markdown and drop interactive UI components in th
 
 ## Packages
 
-- @mdocui/core: Streaming parser, component registry, system prompt generator
-- @mdocui/react: React renderer, 24 theme-neutral components, useRenderer hook
-- @mdocui/cli: Project scaffolder, preview server, prompt generator
-- @mdocui/web-components: <mdoc-ui> custom element for any framework or none
-- @mdocui/ai-sdk: MdocMessage for Vercel AI SDK useChat
-- @mdocui/ag-ui: Stream AG-UI agent runs into a renderer
-- @mdocui/langchain: Stream LangChain and LangGraph output
+- [@mdocui/core](https://www.npmjs.com/package/@mdocui/core): Streaming parser, component registry, system prompt generator
+- [@mdocui/react](https://www.npmjs.com/package/@mdocui/react): React renderer, 24 theme-neutral components, useRenderer hook
+- [@mdocui/cli](https://www.npmjs.com/package/@mdocui/cli): Project scaffolder, preview server, prompt generator
+- [@mdocui/web-components](https://www.npmjs.com/package/@mdocui/web-components): <mdoc-ui> custom element for any framework or none
+- [@mdocui/ai-sdk](https://www.npmjs.com/package/@mdocui/ai-sdk): MdocMessage for Vercel AI SDK useChat
+- [@mdocui/ag-ui](https://www.npmjs.com/package/@mdocui/ag-ui): Stream AG-UI agent runs into a renderer
+- [@mdocui/langchain](https://www.npmjs.com/package/@mdocui/langchain): Stream LangChain and LangGraph output
 
 ## Key Concepts
 
@@ -51,14 +51,13 @@ Content: callout, badge, image, code-block, link
 
 ## Links
 
-- Homepage: https://mdocui.dev
-- Documentation: https://mdocui.dev/docs
-- Documentation as Markdown: https://mdocui.dev/docs/index.md (every docs page has a .md version, such as https://mdocui.dev/docs/quick-start.md)
-- GitHub: https://github.com/mdocui/mdocui
-- npm: https://www.npmjs.com/org/mdocui
-- SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
-- Live Demos: https://mdocui.dev/demo
-- Vercel AI SDK example: https://mdocui.dev/examples/vercel-ai-sdk-generative-ui
-- AG-UI example: https://mdocui.dev/examples/ag-ui-generative-ui
-- LangGraph example: https://mdocui.dev/examples/langgraph-generative-ui
-- Playground: https://mdocui.dev/playground
+- [Documentation](https://mdocui.dev/docs): install, syntax, components and prompts. Every docs page has a .md version, such as https://mdocui.dev/docs/quick-start.md
+- [Quick start](https://mdocui.dev/docs/quick-start): from install to a first streamed answer
+- [Demos](https://mdocui.dev/demo): nine chats to try, each with its code
+- [Vercel AI SDK example](https://mdocui.dev/examples/vercel-ai-sdk-generative-ui): useChat, streamText and a tool call
+- [AG-UI example](https://mdocui.dev/examples/ag-ui-generative-ui): an agent that sends AG-UI events
+- [LangGraph example](https://mdocui.dev/examples/langgraph-generative-ui): a LangChain agent streamed to the page
+- [Playground](https://mdocui.dev/playground): write markup and see it render
+- [GitHub](https://github.com/mdocui/mdocui): source and issues
+- [SKILL.md](https://github.com/mdocui/mdocui/blob/main/SKILL.md): instructions for coding agents
+- [npm](https://www.npmjs.com/org/mdocui): all packages
