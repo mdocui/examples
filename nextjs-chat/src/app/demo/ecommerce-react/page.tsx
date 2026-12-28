@@ -1,1 +1,1 @@
-export { default } from '../ecommerce/page'
+export { default, metadata } from '../ecommerce/page'
