@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CopyButton } from './copy-button'
+import { Faq, type FaqItem } from './faq'
 import { demos } from '@/lib/demos'
 
 function MdocLogo({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
@@ -81,6 +82,7 @@ const packages = [
 		badge: 'https://img.shields.io/npm/v/@mdocui/ai-sdk?color=blue',
 		downloads: 'https://img.shields.io/npm/dm/@mdocui/ai-sdk?color=green',
 		available: true,
+		example: '/examples/vercel-ai-sdk-generative-ui',
 	},
 	{
 		name: '@mdocui/ag-ui',
@@ -164,6 +166,37 @@ const codeLines = [
 		{ value: '/card', color: 'text-teal-600 dark:text-teal-400' },
 		{ value: ' %}', color: 'text-blue-500 dark:text-blue-400' },
 	] },
+]
+
+const faqs: FaqItem[] = [
+	{
+		q: 'What is mdocUI?',
+		a: 'mdocUI is an open-source library that lets LLMs write interactive UI components (charts, tables, forms, buttons) inline with markdown using Markdoc {% %} tag syntax. Everything streams in real-time.',
+	},
+	{
+		q: 'Which LLM providers does it work with?',
+		a: 'Any provider that streams text: OpenAI, Anthropic, Google, Mistral, local models, or any custom API. mdocUI parses the output, it doesn\'t care where it comes from.',
+	},
+	{
+		q: 'Do I need to train the model on the syntax?',
+		a: 'No. Markdoc {% %} syntax is already in most LLM training data (Stripe docs, Cloudflare docs). Just include the auto-generated system prompt from generatePrompt() and models write it correctly.',
+	},
+	{
+		q: 'Can I use my own components?',
+		a: 'Yes. Pass a components prop to the Renderer with your own React components (shadcn, Radix, custom). You can override any of the 24 built-in components or add new ones.',
+	},
+	{
+		q: 'Is it production ready?',
+		a: 'mdocUI is in beta (0.10.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
+	},
+	{
+		q: 'How does streaming work?',
+		a: 'The parser processes tokens character-by-character using a state machine. As soon as {% is detected, it switches from prose mode to tag mode. No buffering, no regex, no lookahead: components appear the moment the closing tag arrives.',
+	},
+	{
+		q: 'What frameworks are supported?',
+		a: '@mdocui/core is framework-agnostic. @mdocui/react renders in React, and @mdocui/web-components gives a <mdoc-ui> element for any framework or none. Vue and Svelte renderers are on the roadmap.',
+	},
 ]
 
 export default function Home() {
@@ -339,6 +372,11 @@ export default function Home() {
 								{pkg.available && (
 									<span className="text-xs text-emerald-600 dark:text-emerald-400">Available</span>
 								)}
+								{pkg.example && (
+									<Link href={pkg.example} className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
+										AI SDK example
+									</Link>
+								)}
 							</div>
 						</div>
 					))}
@@ -402,48 +440,7 @@ export default function Home() {
 			{/* FAQ */}
 			<section className="px-6 py-20 max-w-3xl mx-auto">
 				<h2 className="text-2xl font-bold text-center mb-12">Frequently Asked Questions</h2>
-				<div className="space-y-6">
-					{[
-						{
-							q: 'What is mdocUI?',
-							a: 'mdocUI is an open-source library that lets LLMs write interactive UI components (charts, tables, forms, buttons) inline with markdown using Markdoc {% %} tag syntax. Everything streams in real-time.',
-						},
-						{
-							q: 'Which LLM providers does it work with?',
-							a: 'Any provider that streams text: OpenAI, Anthropic, Google, Mistral, local models, or any custom API. mdocUI parses the output, it doesn\'t care where it comes from.',
-						},
-						{
-							q: 'Do I need to train the model on the syntax?',
-							a: 'No. Markdoc {% %} syntax is already in most LLM training data (Stripe docs, Cloudflare docs). Just include the auto-generated system prompt from generatePrompt() and models write it correctly.',
-						},
-						{
-							q: 'Can I use my own components?',
-							a: 'Yes. Pass a components prop to the Renderer with your own React components (shadcn, Radix, custom). You can override any of the 24 built-in components or add new ones.',
-						},
-						{
-							q: 'Is it production ready?',
-							a: 'mdocUI is in beta (0.10.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
-						},
-						{
-							q: 'How does streaming work?',
-							a: 'The parser processes tokens character-by-character using a state machine. As soon as {% is detected, it switches from prose mode to tag mode. No buffering, no regex, no lookahead: components appear the moment the closing tag arrives.',
-						},
-						{
-							q: 'What frameworks are supported?',
-							a: '@mdocui/core is framework-agnostic. @mdocui/react renders in React, and @mdocui/web-components gives a <mdoc-ui> element for any framework or none. Vue and Svelte renderers are on the roadmap.',
-						},
-					].map((faq) => (
-						<details key={faq.q} className="group border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
-							<summary className="flex items-center justify-between px-6 py-4 cursor-pointer text-sm font-medium hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors">
-								{faq.q}
-								<span className="text-zinc-400 group-open:rotate-45 transition-transform text-lg ml-4">+</span>
-							</summary>
-							<div className="px-6 pb-4 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-								{faq.a}
-							</div>
-						</details>
-					))}
-				</div>
+				<Faq items={faqs} />
 			</section>
 
 			{/* Footer */}

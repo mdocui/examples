@@ -13,6 +13,7 @@ const routes: { path: string; priority: number }[] = [
 	{ path: '/demo/booking', priority: 0.8 },
 	{ path: '/demo/trip', priority: 0.8 },
 	{ path: '/demo/code', priority: 0.8 },
+	{ path: '/examples/vercel-ai-sdk-generative-ui', priority: 0.8 },
 	{ path: '/playground', priority: 0.8 },
 ]
 

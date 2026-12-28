@@ -345,6 +345,13 @@ The updater form receives the latest state, so the effect can stay subscribed on
 	},
 }
 
+// The demo pages show these, so they always match the prompt in use.
+export function promptDetails(slug: DemoSlug) {
+	const shared = [noHtmlRule, noEmptyRule, followUpRule]
+	const { rules, examples } = prompts[slug]
+	return { rules: rules.filter((rule) => !shared.includes(rule)), example: examples[0] }
+}
+
 function buildSystemPrompt(slug: DemoSlug, today: string) {
 	const { intro, guidance, rules, examples } = prompts[slug]
 	return generatePrompt(registry, {

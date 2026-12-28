@@ -35,6 +35,10 @@ Open `/demo` for the gallery. Besides ShopMetrics there are four more demos, eac
 
 Demo configs live in `src/lib/demos.ts` and prompts in `src/app/api/chat/prompts.ts`. The page sends `demo` in the request body to pick the prompt.
 
+## Vercel AI SDK example
+
+`/examples/vercel-ai-sdk-generative-ui` runs the same idea with `useChat`, `streamText` and [`@mdocui/ai-sdk`](https://www.npmjs.com/package/@mdocui/ai-sdk). The route is `src/app/api/chat/ai-sdk/route.ts` and the client is `src/app/examples/vercel-ai-sdk-generative-ui/chat.tsx`. The page prints both files, so edit them with readers in mind.
+
 ## What it demonstrates
 
 - **Nested composition**: `card > grid > stat` for KPI dashboards

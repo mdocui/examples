@@ -17,12 +17,15 @@ pnpm dev
 
 - `src/app/api/chat/route.ts`: LLM streaming (Zod validated), picks the prompt from the `demo` field
 - `src/app/api/chat/prompts.ts`: per-demo system prompts, built once and cached
-- `src/lib/demos.ts`: demo configs (name, suggestions, placeholder, components shown)
+- `src/lib/demos.ts`: demo configs (name, suggestions, placeholder, components shown, page text and FAQ)
 - `src/lib/mdocui.tsx`: shared known tags, classNames, prose renderer and error handler
 - `src/app/mdoc-message.tsx`: StreamingParser + Renderer integration with theme-aware classNames
 - `src/app/demo/demo-chat.tsx`: chat UI with `useRenderer`, action handling, streaming indicator, shared by every demo
-- `src/app/demo/page.tsx`: the `/demo` gallery; `src/app/demo/[slug]/page.tsx` serves the four new demos
+- `src/app/demo/page.tsx`: the `/demo` gallery; `src/app/demo/[slug]/page.tsx` serves each demo through `src/app/demo/demo-page.tsx`, which puts the chat above its components, example reply, prompt rules and FAQ
+- `src/app/doc.tsx`, `src/app/faq.tsx`: headings, code blocks and FAQ shared by the content pages
+- `public/demos/`: gallery screenshots
 - `src/app/demo/ecommerce-web-component/page.tsx`: the same chat rendered by the `<mdoc-ui>` custom element
+- `src/app/examples/vercel-ai-sdk-generative-ui/`: Vercel AI SDK example page; it prints its own `chat.tsx` and `src/app/api/chat/ai-sdk/route.ts`
 - `src/app/globals.css`: chart/progress color overrides via data-* attributes
 - `src/app/theme-provider.tsx`: light/dark theme context with localStorage persistence
 
