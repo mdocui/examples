@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 		openGraph: {
 			title,
 			description: demo.description,
-			url: `https://mdocui.js.org/demo/${demo.slug}`,
+			url: `https://mdocui.dev/demo/${demo.slug}`,
 			images: [{ url: image, width: 1200, height: 670, alt: `mdocUI ${demo.name} Demo` }],
 		},
 		twitter: { card: 'summary_large_image', title, description: demo.description, images: [image] },

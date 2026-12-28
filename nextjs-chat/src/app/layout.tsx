@@ -3,7 +3,7 @@ import './globals.css'
 import { ThemeProvider } from './theme-provider'
 import { Nav } from './nav'
 
-const baseUrl = 'https://mdocui.js.org'
+const baseUrl = 'https://mdocui.dev'
 const ogImage = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
 
 export const metadata: Metadata = {
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 							'@type': 'SoftwareSourceCode',
 							name: 'mdocUI',
 							description: 'Generative UI library for LLMs using Markdoc tag syntax inline with markdown prose.',
-							url: 'https://mdocui.js.org',
+							url: 'https://mdocui.dev',
 							codeRepository: 'https://github.com/mdocui/mdocui',
 							programmingLanguage: 'TypeScript',
 							license: 'https://opensource.org/licenses/MIT',

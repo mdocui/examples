@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: 'ShopMetrics: E-commerce Demo | mdocUI',
 		description: 'AI-powered e-commerce analytics demo with streaming charts, tables, and interactive dashboards built with mdocUI.',
-		url: 'https://mdocui.js.org/demo/ecommerce',
+		url: 'https://mdocui.dev/demo/ecommerce',
 		images: [{ url: 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png', width: 1200, height: 670, alt: 'mdocUI E-commerce Demo' }],
 	},
 	twitter: {

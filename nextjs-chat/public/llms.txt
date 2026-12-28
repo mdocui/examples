@@ -51,10 +51,10 @@ Content: callout, badge, image, code-block, link
 
 ## Links
 
-- Homepage: https://mdocui.js.org
+- Homepage: https://mdocui.dev
 - Documentation: https://mdocui.github.io
 - GitHub: https://github.com/mdocui/mdocui
 - npm: https://www.npmjs.com/org/mdocui
 - SKILL.md: https://github.com/mdocui/mdocui/blob/main/SKILL.md
-- Live Demos: https://mdocui.js.org/demo
-- Playground: https://mdocui.js.org/playground
+- Live Demos: https://mdocui.dev/demo
+- Playground: https://mdocui.dev/playground
