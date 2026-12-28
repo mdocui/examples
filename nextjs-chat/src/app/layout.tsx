@@ -48,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 							name: 'mdocUI',
 							description: 'Generative UI library for LLMs using Markdoc tag syntax inline with markdown prose.',
 							url: 'https://mdocui.dev',
+							sameAs: ['https://mdocui.js.org'],
 							codeRepository: 'https://github.com/mdocui/mdocui',
 							programmingLanguage: 'TypeScript',
 							license: 'https://opensource.org/licenses/MIT',
