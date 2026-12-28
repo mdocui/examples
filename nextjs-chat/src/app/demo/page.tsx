@@ -1,26 +1,15 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { demos, demoSlugs } from '@/lib/demos'
+import { pageMetadata } from '@/lib/metadata'
 import { Heading, linkClass } from '../doc'
 import { Faq } from '../faq'
 
-const title = 'Generative UI Examples | mdocUI'
-const description =
-	'Working generative UI examples you can try: analytics dashboards, booking forms, trip plans, code help and a Vercel AI SDK chat, each with its prompt and code.'
-const image = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
-
-export const metadata: Metadata = {
-	title,
-	description,
-	alternates: { canonical: '/demo' },
-	openGraph: {
-		title,
-		description,
-		url: 'https://mdocui.dev/demo',
-		images: [{ url: image, width: 1200, height: 670, alt: 'Generative UI examples' }],
-	},
-	twitter: { card: 'summary_large_image', title, description, images: [image] },
-}
+export const metadata = pageMetadata({
+	path: '/demo',
+	title: 'Generative UI Examples | mdocUI',
+	description:
+		'Working generative UI examples you can try: dashboards, booking forms, trip plans, and chats built with the Vercel AI SDK, AG-UI and LangGraph, each with its code.',
+})
 
 const examples = [
 	...demoSlugs.map((slug) => ({
@@ -36,6 +25,20 @@ const examples = [
 		name: 'Vercel AI SDK',
 		description: 'A useChat app with a tool call. The page shows the two files that run it.',
 		question: 'How are sales trending?',
+	},
+	{
+		href: '/examples/ag-ui-generative-ui',
+		image: '/demos/ag-ui.webp',
+		name: 'AG-UI',
+		description: 'An agent that sends AG-UI events, drawn on the page without a framework.',
+		question: 'Compare coffee and beans',
+	},
+	{
+		href: '/examples/langgraph-generative-ui',
+		image: '/demos/langgraph.webp',
+		name: 'LangGraph',
+		description: 'A LangChain agent that calls a tool, then answers with charts and tables.',
+		question: 'Show a monthly table',
 	},
 	{
 		href: '/demo/ecommerce-web-component',
@@ -70,7 +73,7 @@ export default function DemoGallery() {
 		<main className="mx-auto max-w-5xl px-6 py-16 leading-relaxed">
 			<h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Generative UI examples</h1>
 			<p className="mt-4 max-w-2xl text-zinc-600 dark:text-zinc-400">
-				Seven chats where the model answers with charts, forms and tables as well as text. Try one,
+				Nine chats where the model answers with charts, forms and tables as well as text. Try one,
 				then read the prompt and code behind it.
 			</p>
 

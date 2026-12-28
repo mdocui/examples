@@ -58,5 +58,5 @@ Upgrading your own app from 0.8? See [Upgrading from 0.8](https://github.com/mdo
 
 - [Live Demo](https://mdocui.dev)
 - [mdocUI GitHub](https://github.com/mdocui/mdocui)
-- [Documentation](https://mdocui.github.io)
+- [Documentation](https://mdocui.dev/docs)
 - [@mdocui/core](https://www.npmjs.com/package/@mdocui/core) | [@mdocui/react](https://www.npmjs.com/package/@mdocui/react) | [@mdocui/cli](https://www.npmjs.com/package/@mdocui/cli)

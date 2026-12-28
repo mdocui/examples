@@ -502,3 +502,21 @@ html.dark {
 .animate-in {
   animation: fade-in 0.3s ease-out;
 }
+
+/* ─── Docs pages (HTML from Markdown) ─── */
+.docs h1 { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 1rem; }
+.docs h2 { font-size: 1.25rem; font-weight: 600; margin: 2.5rem 0 0.75rem; scroll-margin-top: 5rem; }
+.docs h3 { font-weight: 600; margin: 1.5rem 0 0.5rem; scroll-margin-top: 5rem; }
+.docs p, .docs ul, .docs ol, .docs blockquote { margin: 0.75rem 0; }
+.docs ul { list-style: disc; padding-left: 1.25rem; }
+.docs ol { list-style: decimal; padding-left: 1.25rem; }
+.docs blockquote { border-left: 3px solid #a1a1aa; padding-left: 1rem; }
+.docs a { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+.dark .docs a { color: #60a5fa; }
+.docs :not(pre) > code { background: rgba(127, 127, 127, 0.15); border-radius: 4px; padding: 0.1em 0.35em; font-size: 0.875em; }
+.docs .scroll-table { overflow-x: auto; margin: 1rem 0; }
+.docs .scroll-table table { width: 100%; font-size: 0.875rem; }
+.docs .scroll-table :is(th, td) { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.25); }
+.docs img { border-radius: 8px; }
+.docs div:not(.scroll-table) > table { table-layout: fixed; width: 100%; }
+.docs div:not(.scroll-table) > table td { padding: 0.5rem; }

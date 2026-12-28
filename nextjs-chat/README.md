@@ -39,6 +39,12 @@ Demo configs live in `src/lib/demos.ts` and prompts in `src/app/api/chat/prompts
 
 `/examples/vercel-ai-sdk-generative-ui` runs the same idea with `useChat`, `streamText` and [`@mdocui/ai-sdk`](https://www.npmjs.com/package/@mdocui/ai-sdk). The route is `src/app/api/chat/ai-sdk/route.ts` and the client is `src/app/examples/vercel-ai-sdk-generative-ui/chat.tsx`. The page prints both files, so edit them with readers in mind.
 
+`/examples/ag-ui-generative-ui` and `/examples/langgraph-generative-ui` do the same for an AG-UI agent and a LangChain agent on LangGraph, with [`@mdocui/ag-ui`](https://www.npmjs.com/package/@mdocui/ag-ui) and [`@mdocui/langchain`](https://www.npmjs.com/package/@mdocui/langchain). Each page prints its API route and `agent.ts`. The LangGraph example needs `OPENAI_API_KEY`.
+
+## Docs
+
+`/docs` comes from `index.md` in [mdocui/mdocui.github.io](https://github.com/mdocui/mdocui.github.io). `scripts/sync-docs.mjs` pulls it before `dev` and `build`, and each `##` section becomes a page. Edit the text there, then deploy this site.
+
 ## What it demonstrates
 
 - **Nested composition**: `card > grid > stat` for KPI dashboards
@@ -69,7 +75,7 @@ Any OpenAI-compatible gateway works too: set `OPENAI_BASE_URL` to its `/v1` URL 
 ## Links
 
 - [mdocUI GitHub](https://github.com/mdocui/mdocui)
-- [mdocUI Documentation](https://mdocui.github.io)
+- [mdocUI Documentation](https://mdocui.dev/docs)
 - [@mdocui/core on npm](https://www.npmjs.com/package/@mdocui/core)
 - [@mdocui/react on npm](https://www.npmjs.com/package/@mdocui/react)
 - [@mdocui/cli on npm](https://www.npmjs.com/package/@mdocui/cli)

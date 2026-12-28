@@ -82,7 +82,7 @@ const packages = [
 		badge: 'https://img.shields.io/npm/v/@mdocui/ai-sdk?color=blue',
 		downloads: 'https://img.shields.io/npm/dm/@mdocui/ai-sdk?color=green',
 		available: true,
-		example: '/examples/vercel-ai-sdk-generative-ui',
+		example: { href: '/examples/vercel-ai-sdk-generative-ui', label: 'AI SDK example' },
 	},
 	{
 		name: '@mdocui/ag-ui',
@@ -90,6 +90,7 @@ const packages = [
 		badge: 'https://img.shields.io/npm/v/@mdocui/ag-ui?color=blue',
 		downloads: 'https://img.shields.io/npm/dm/@mdocui/ag-ui?color=green',
 		available: true,
+		example: { href: '/examples/ag-ui-generative-ui', label: 'AG-UI example' },
 	},
 	{
 		name: '@mdocui/langchain',
@@ -97,6 +98,7 @@ const packages = [
 		badge: 'https://img.shields.io/npm/v/@mdocui/langchain?color=blue',
 		downloads: 'https://img.shields.io/npm/dm/@mdocui/langchain?color=green',
 		available: true,
+		example: { href: '/examples/langgraph-generative-ui', label: 'LangGraph example' },
 	},
 	{
 		name: '@mdocui/vue',
@@ -202,6 +204,7 @@ const faqs: FaqItem[] = [
 export default function Home() {
 	return (
 		<div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+			<main>
 			{/* Hero */}
 			<div className="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-b border-zinc-200/80 dark:border-zinc-800/80 overflow-x-clip">
 			<section className="relative px-6 pt-20 pb-24 flex flex-col items-center text-center max-w-4xl mx-auto">
@@ -228,10 +231,10 @@ export default function Home() {
 
 					<div className="flex items-center justify-center gap-4 mt-6 mb-2">
 						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer">
-							<img src="https://img.shields.io/github/stars/mdocui/mdocui?style=social" alt="GitHub stars" className="h-5" />
+							<img src="https://img.shields.io/github/stars/mdocui/mdocui?style=social" alt="GitHub stars" width={82} height={20} className="h-5 w-auto" />
 						</a>
 						<a href="https://www.npmjs.com/package/@mdocui/core" target="_blank" rel="noopener noreferrer">
-							<img src="https://img.shields.io/npm/v/@mdocui/core?label=npm&color=blue" alt="npm version" className="h-5" />
+							<img src="https://img.shields.io/npm/v/@mdocui/core?label=npm&color=blue" alt="npm version" width={88} height={20} className="h-5 w-auto" />
 						</a>
 					</div>
 
@@ -242,14 +245,12 @@ export default function Home() {
 						>
 							Try Demo
 						</Link>
-						<a
-							href="https://mdocui.github.io"
-							target="_blank"
-							rel="noopener noreferrer"
+						<Link
+							href="/docs"
 							className="px-5 sm:px-6 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 text-sm font-medium hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors"
 						>
 							Documentation
-						</a>
+						</Link>
 						<a
 							href="https://github.com/mdocui/mdocui"
 							target="_blank"
@@ -359,9 +360,9 @@ export default function Home() {
 							<div className="flex items-center gap-3 flex-wrap">
 								{pkg.badge ? (
 									<>
-										<img src={pkg.badge} alt={`${pkg.name} version`} className="h-5" />
+										<img src={pkg.badge} alt={`${pkg.name} version`} width={88} height={20} className="h-5 w-auto" />
 										{pkg.downloads && (
-											<img src={pkg.downloads} alt={`${pkg.name} downloads`} className="h-5" />
+											<img src={pkg.downloads} alt={`${pkg.name} downloads`} width={144} height={20} className="h-5 w-auto" />
 										)}
 									</>
 								) : (
@@ -373,8 +374,8 @@ export default function Home() {
 									<span className="text-xs text-emerald-600 dark:text-emerald-400">Available</span>
 								)}
 								{pkg.example && (
-									<Link href={pkg.example} className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
-										AI SDK example
+									<Link href={pkg.example.href} className="text-xs text-blue-600 dark:text-blue-400 hover:underline">
+										{pkg.example.label}
 									</Link>
 								)}
 							</div>
@@ -443,6 +444,8 @@ export default function Home() {
 				<Faq items={faqs} />
 			</section>
 
+			</main>
+
 			{/* Footer */}
 			<footer className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 border-t border-zinc-200 dark:border-zinc-800 px-6 py-12">
 				<div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -452,7 +455,7 @@ export default function Home() {
 					<nav className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm text-zinc-600 dark:text-zinc-500">
 						<a href="https://github.com/mdocui/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">GitHub</a>
 						<a href="https://www.npmjs.com/org/mdocui" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">npm</a>
-						<a href="https://mdocui.github.io" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Documentation</a>
+						<Link href="/docs" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Documentation</Link>
 						<Link href="/demo" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">Live Demo</Link>
 						<a href="https://github.com/mdocui/mdocui/blob/main/SKILL.md" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-300 transition-colors">SKILL.md</a>
 					</nav>

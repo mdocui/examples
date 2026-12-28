@@ -1,29 +1,17 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { demos, demoSlugs, type DemoConfig, type DemoSlug } from '@/lib/demos'
+import { pageMetadata } from '@/lib/metadata'
 import { promptDetails } from '../api/chat/prompts'
 import { Block, Code, Heading, linkClass } from '../doc'
 import { Faq } from '../faq'
 import { DemoChat } from './demo-chat'
 
-const image = 'https://raw.githubusercontent.com/mdocui/.github/main/assets/logo.png'
 const repo = 'https://github.com/mdocui/examples/blob/main/nextjs-chat/src'
 
 export function demoMetadata(slug: DemoSlug): Metadata {
 	const demo = demos[slug]
-	const title = `${demo.heading} | mdocUI`
-	return {
-		title,
-		description: demo.intro,
-		alternates: { canonical: `/demo/${slug}` },
-		openGraph: {
-			title,
-			description: demo.intro,
-			url: `https://mdocui.dev/demo/${slug}`,
-			images: [{ url: image, width: 1200, height: 670, alt: demo.heading }],
-		},
-		twitter: { card: 'summary_large_image', title, description: demo.intro, images: [image] },
-	}
+	return pageMetadata({ path: `/demo/${slug}`, title: `${demo.heading} | mdocUI`, description: demo.intro })
 }
 
 export function DemoPage({ demo }: { demo: DemoConfig }) {
@@ -46,9 +34,9 @@ export function DemoPage({ demo }: { demo: DemoConfig }) {
 			</ul>
 			<p className="mt-4">
 				These are built in. See{' '}
-				<a className={linkClass} href="https://mdocui.github.io/#available-components">
+				<Link className={linkClass} href="/docs/components">
 					all 24 components
-				</a>
+				</Link>
 				.
 			</p>
 
@@ -87,6 +75,16 @@ export function DemoPage({ demo }: { demo: DemoConfig }) {
 				<li>
 					<Link className={linkClass} href="/examples/vercel-ai-sdk-generative-ui">
 						Vercel AI SDK generative UI example
+					</Link>
+				</li>
+				<li>
+					<Link className={linkClass} href="/examples/ag-ui-generative-ui">
+						AG-UI generative UI example
+					</Link>
+				</li>
+				<li>
+					<Link className={linkClass} href="/examples/langgraph-generative-ui">
+						LangGraph generative UI example
 					</Link>
 				</li>
 			</ul>

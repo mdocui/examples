@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { StreamingParser } from '@mdocui/core'
 import { Renderer } from '@mdocui/react'
@@ -100,8 +101,9 @@ export default function Playground() {
 	}, [debouncedContent])
 
 	return (
-		<div className="h-[calc(100vh-3.5rem)] flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
+		<main className="h-[calc(100vh-3.5rem)] flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
 			<div className="flex items-center justify-between px-6 py-2 border-b border-zinc-200 dark:border-zinc-800">
+				<h1 className="text-sm font-semibold">mdocUI playground</h1>
 				<div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-500">
 					<span>{nodeCount} node{nodeCount !== 1 ? 's' : ''}</span>
 					{errors > 0 && (
@@ -116,6 +118,7 @@ export default function Playground() {
 						Markup
 					</div>
 					<textarea
+						aria-label="Markup"
 						value={content}
 						onChange={(e) => handleChange(e.target.value)}
 						spellCheck={false}
@@ -144,15 +147,10 @@ export default function Playground() {
 
 			<div className="px-6 py-2 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-400 dark:text-zinc-600 flex items-center justify-between bg-zinc-50 dark:bg-zinc-900/50">
 				<span>Write mdocUI markup and see it render live</span>
-				<a
-					href="https://mdocui.github.io"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="hover:text-zinc-600 dark:hover:text-zinc-400 transition-colors"
-				>
+				<Link href="/docs" className="hover:text-zinc-600 dark:hover:text-zinc-400 transition-colors">
 					Documentation
-				</a>
+				</Link>
 			</div>
-		</div>
+		</main>
 	)
 }

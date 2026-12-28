@@ -61,14 +61,13 @@ export function Nav() {
 					>
 						Demo
 					</Link>
-					<a
-						href="https://mdocui.github.io"
-						target="_blank"
-						rel="noopener noreferrer"
+					<Link
+						href="/docs"
+						onClick={() => setMenuOpen(false)}
 						className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
 					>
 						Docs
-					</a>
+					</Link>
 					<a
 						href="https://github.com/mdocui/mdocui"
 						target="_blank"
@@ -98,14 +97,12 @@ function NavLinks() {
 			>
 				Demo
 			</Link>
-			<a
-				href="https://mdocui.github.io"
-				target="_blank"
-				rel="noopener noreferrer"
+			<Link
+				href="/docs"
 				className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
 			>
 				Docs
-			</a>
+			</Link>
 			<a
 				href="https://github.com/mdocui/mdocui"
 				target="_blank"
