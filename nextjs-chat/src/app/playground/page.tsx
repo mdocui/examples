@@ -5,6 +5,7 @@ import { useState, useMemo, useRef, useCallback, useEffect } from 'react'
 import { StreamingParser } from '@mdocui/core'
 import { Renderer } from '@mdocui/react'
 import { parserOptions, renderProse } from '@/lib/mdocui'
+import { Devtools } from './devtools'
 
 const defaultMarkup = `## Store Dashboard: March 2026
 
@@ -151,6 +152,7 @@ export default function Playground() {
 					Documentation
 				</Link>
 			</div>
+			<Devtools text={debouncedContent} />
 		</div>
 	)
 }

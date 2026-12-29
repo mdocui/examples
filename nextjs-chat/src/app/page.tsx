@@ -77,6 +77,14 @@ const packages = [
 		available: true,
 	},
 	{
+		name: '@mdocui/devtools',
+		description: 'Panel to inspect and replay a reply',
+		badge: 'https://img.shields.io/npm/v/@mdocui/devtools?color=blue',
+		downloads: 'https://img.shields.io/npm/dm/@mdocui/devtools?color=green',
+		available: true,
+		example: { href: '/docs/devtools', label: 'Devtools docs' },
+	},
+	{
 		name: '@mdocui/ai-sdk',
 		description: 'MdocMessage for AI SDK useChat',
 		badge: 'https://img.shields.io/npm/v/@mdocui/ai-sdk?color=blue',
@@ -189,7 +197,7 @@ const faqs: FaqItem[] = [
 	},
 	{
 		q: 'Is it production ready?',
-		a: 'mdocUI is in beta (0.10.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
+		a: 'mdocUI is in beta (0.11.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
 	},
 	{
 		q: 'How does streaming work?',

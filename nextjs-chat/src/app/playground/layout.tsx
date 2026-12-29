@@ -20,7 +20,11 @@ const faqs = [
 	},
 	{
 		q: 'Why did my component not appear?',
-		a: 'Check that the tag is closed. A tag without content ends with /%}, and a tag with content needs a closing tag such as {% /card %}. Text values need double quotes.',
+		a: 'Check that the tag is closed. A tag without content ends with /%}, and a tag with content needs a closing tag such as {% /card %}. Text values need double quotes. The mdocUI devtools panel in the corner lists what went wrong.',
+	},
+	{
+		q: 'Can I see how it looks while it streams?',
+		a: 'The devtools panel shows how it is read. Open it in the bottom right corner and press Play to go through your markup chunk by chunk. The preview keeps showing the finished result.',
 	},
 	{
 		q: 'Why do the buttons and the form do nothing?',
@@ -43,6 +47,10 @@ export default function PlaygroundLayout({ children }: { children: React.ReactNo
 					Every component and its options are in the{' '}
 					<Link className={linkClass} href="/docs/components">
 						component reference
+					</Link>
+					. The panel is explained on the{' '}
+					<Link className={linkClass} href="/docs/devtools">
+						devtools page
 					</Link>
 					.
 				</p>
