@@ -2,6 +2,7 @@
 
 import type { ActionEvent } from '@mdocui/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { isTooFast, TOO_FAST_MESSAGE } from '@/lib/demo-message'
 
 type Connect = (log: HTMLElement) => (text: string) => Promise<void>
 
@@ -14,7 +15,7 @@ export function AgentChat({ load }: { load: () => Promise<{ connect: Connect }> 
 	const running = useRef(false)
 	const [input, setInput] = useState('')
 	const [state, setState] = useState<'loading' | 'empty' | 'busy' | 'ready'>('loading')
-	const [failed, setFailed] = useState(false)
+	const [failure, setFailure] = useState<unknown>(null)
 
 	useEffect(() => {
 		let current = true
@@ -24,7 +25,7 @@ export function AgentChat({ load }: { load: () => Promise<{ connect: Connect }> 
 				ask.current = connect(log.current)
 				setState('empty')
 			},
-			() => current && setFailed(true),
+			(error) => current && setFailure(error),
 		)
 		return () => {
 			current = false
@@ -35,7 +36,7 @@ export function AgentChat({ load }: { load: () => Promise<{ connect: Connect }> 
 		if (!text.trim() || running.current || !ask.current || !log.current) return
 		running.current = true
 		setState('busy')
-		setFailed(false)
+		setFailure(null)
 		setInput('')
 		const question = document.createElement('p')
 		question.className = 'ml-auto w-fit rounded-xl bg-blue-600 px-4 py-2 text-sm text-white'
@@ -45,7 +46,7 @@ export function AgentChat({ load }: { load: () => Promise<{ connect: Connect }> 
 			await ask.current(text)
 		} catch (error) {
 			console.error(error)
-			setFailed(true)
+			setFailure(error)
 		} finally {
 			running.current = false
 			setState('ready')
@@ -71,9 +72,11 @@ export function AgentChat({ load }: { load: () => Promise<{ connect: Connect }> 
 			<div ref={log} className="space-y-4 empty:hidden [&>mdoc-ui]:block" />
 
 			{state === 'busy' && <p role="status" className="text-sm text-zinc-500">Working...</p>}
-			{failed && (
+			{failure !== null && (
 				<p role="alert" className="text-sm text-red-600 dark:text-red-400">
-					The demo could not answer. It may have reached its usage limit. You can run it locally with your own key.
+					{isTooFast(failure)
+						? TOO_FAST_MESSAGE
+						: 'The demo could not answer. It may have reached its usage limit. You can run it locally with your own key.'}
 				</p>
 			)}
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ActionEvent } from '@mdocui/core'
-import { DEMO_LIMIT_MESSAGE } from '@/lib/demo-message'
+import { demoErrorText } from '@/lib/demo-message'
 import { useRenderer, Renderer } from '@mdocui/react'
 import { MdocMessage } from '../mdoc-message'
 import { handleComponentError, rendererClassNames, renderProse } from '@/lib/mdocui'
@@ -87,7 +87,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 
 				if (!res.ok) {
 					const errorBody = await res.json().catch(() => null)
-					throw new Error(res.status === 429 ? DEMO_LIMIT_MESSAGE : (errorBody?.error ?? `Request failed (${res.status})`))
+					throw new Error(errorBody?.error ?? `Request failed (${res.status})`)
 				}
 				if (!res.body) throw new Error('No response stream')
 
@@ -106,10 +106,10 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 				done()
 			} catch (err) {
 				done()
-				const msg = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+				console.error(err)
 				setCompletedMessages((prev) => [
 					...prev,
-					{ id: crypto.randomUUID(), role: 'assistant', content: `**Error:** ${msg}` },
+					{ id: crypto.randomUUID(), role: 'assistant', content: demoErrorText(err) },
 				])
 				setShowPane(false)
 				contentRef.current = ''

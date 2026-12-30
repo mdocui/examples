@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ActionEvent } from '@mdocui/core'
-import { DEMO_LIMIT_MESSAGE } from '@/lib/demo-message'
+import { demoErrorText } from '@/lib/demo-message'
 
 const SUGGESTIONS = [
 	'Show me Q4 revenue by month',
@@ -49,7 +49,7 @@ export default function WebComponentDemo() {
 			})
 			if (!res.ok) {
 				const body = await res.json().catch(() => null)
-				throw new Error(res.status === 429 ? DEMO_LIMIT_MESSAGE : (body?.error ?? `Request failed (${res.status})`))
+				throw new Error(body?.error ?? `Request failed (${res.status})`)
 			}
 			if (!res.body) throw new Error('No response stream')
 
@@ -63,7 +63,8 @@ export default function WebComponentDemo() {
 			host.done()
 		} catch (err) {
 			host.done()
-			setError(err instanceof Error ? err.message : 'Something went wrong.')
+			console.error(err)
+			setError(demoErrorText(err))
 		} finally {
 			setLoading(false)
 		}
