@@ -43,10 +43,6 @@ pnpm dev
 5. Render with `<Renderer>` + `classNames` for theming; built-ins are always included, custom ones go in `components` via `component()`
 6. Handle actions via `onAction`, narrowing on `event.type`: `send` buttons post their label as the next message, `form_submit` carries form state
 
-## Publishing
-
-Always use `pnpm publish` not `npm publish` for the library packages. See AGENTS.md in the main repo.
-
 ## mdocUI library
 
 - GitHub: https://github.com/mdocui/mdocui

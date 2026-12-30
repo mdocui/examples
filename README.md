@@ -51,7 +51,7 @@ Visit `/playground` in the running app to experiment with mdocUI tags interactiv
 - **Shimmer placeholders**: animated loading state while components stream in (`ComponentShimmer` or custom `renderPendingComponent`)
 - **Devtools**: `<mdoc-devtools>` from `@mdocui/devtools` shows parse errors and wrong props, and replays a reply
 - **`contextData`**: pass arbitrary app data to components via the Renderer prop
-- **Verbosity prompt modes**: `generatePrompt(registry, { verbosity: 'minimal' | 'default' | 'detailed' })` controls system prompt size
+- **Verbosity prompt modes**: `generatePrompt(registry, { verbosity: 'minimal' | 'default' })` controls system prompt size
 
 Upgrading your own app from 0.8? See [Upgrading from 0.8](https://github.com/mdocui/mdocui#upgrading-from-08).
 
