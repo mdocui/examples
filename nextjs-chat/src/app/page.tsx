@@ -35,7 +35,7 @@ const features = [
 	},
 	{
 		title: 'CLI Scaffolder',
-		description: '`npx mdocui init` detects your framework and generates everything.',
+		description: '`npx @mdocui/cli init` detects your framework and generates everything.',
 	},
 	{
 		title: 'Error Boundaries',
