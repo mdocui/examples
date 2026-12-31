@@ -197,7 +197,7 @@ const faqs: FaqItem[] = [
 	},
 	{
 		q: 'Is it production ready?',
-		a: 'mdocUI is in beta (0.11.x). The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
+		a: 'mdocUI is in beta. The core API is stabilizing but may change between minor versions. We follow semver and will freeze the API at v1.0.',
 	},
 	{
 		q: 'How does streaming work?',
@@ -227,7 +227,7 @@ export default function Home() {
 						Generative UI for LLMs
 					</h1>
 					<p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-10 leading-relaxed">
-						LLMs write markdown and drop interactive UI components in the same stream: charts, buttons, forms, tables, cards. No custom DSL, no JSON blocks.
+						LLMs write markdown and drop interactive UI components in the same stream: charts, buttons, forms, tables, cards. Both render as the reply streams in.
 					</p>
 
 					<div className="relative inline-block w-full max-w-lg">

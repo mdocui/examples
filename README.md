@@ -43,7 +43,7 @@ Open http://localhost:3000
 
 Visit `/playground` in the running app to experiment with mdocUI tags interactively. The [devtools](https://mdocui.dev/docs/devtools) panel in the corner shows how your markup is parsed and replays it chunk by chunk.
 
-### Built on mdocUI 0.11
+### What the demos use
 
 - **`component()`**: custom or restyled components are a list passed to `useRenderer({ components })` and `<Renderer components={components} />`; the built-ins are always included
 - **`createRegistry()`**: the built-ins plus your definitions, for `generatePrompt(registry, options)`

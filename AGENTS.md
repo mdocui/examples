@@ -28,7 +28,7 @@ pnpm dev
 - `src/app/playground/`: live editor; `devtools.tsx` is the `<mdoc-devtools>` panel in React
 - `src/app/examples/vercel-ai-sdk-generative-ui/`: Vercel AI SDK example page; it prints its own `chat.tsx` and `src/app/api/chat/ai-sdk/route.ts`
 - `src/app/examples/ag-ui-generative-ui/`, `src/app/examples/langgraph-generative-ui/`: agent examples; each prints its own `agent.ts` and API route, and shares `src/app/examples/agent-chat.tsx`
-- `scripts/sync-docs.mjs`: runs before `dev` and `build`, pulls `index.md` from `mdocui/mdocui.github.io` and splits it into `public/docs/` (not in git). Edit the docs in that repo
+- `scripts/sync-docs.mjs`: runs before `dev` and `build`, pulls `index.md` and `llms.txt` from `mdocui/mdocui.github.io`, and splits the docs into `public/docs/` (neither is in git). Edit both in that repo
 - `src/app/docs/`: renders those files; each is also served as Markdown at `/docs/<page>.md`
 - `src/lib/metadata.ts`: title, description, canonical and share image for every page; images are in `public/og/`
 - `src/app/globals.css`: chart/progress color overrides via data-* attributes
