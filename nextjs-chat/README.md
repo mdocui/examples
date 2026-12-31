@@ -47,7 +47,7 @@ Demo configs live in `src/lib/demos.ts` and prompts in `src/app/api/chat/prompts
 
 ## Docs
 
-`/docs` comes from `index.md` in [mdocui/mdocui.github.io](https://github.com/mdocui/mdocui.github.io). `scripts/sync-docs.mjs` pulls it before `dev` and `build`, and each `##` section becomes a page. Edit the text there, then deploy this site.
+`/docs` and `/llms.txt` come from [mdocui/mdocui.github.io](https://github.com/mdocui/mdocui.github.io). `scripts/sync-docs.mjs` pulls them before `dev` and `build`, and each `##` section of `index.md` becomes a page. Edit the text there, then deploy this site.
 
 ## What it demonstrates
 

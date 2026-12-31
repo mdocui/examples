@@ -179,8 +179,8 @@ Teams that invite a teammate in week one retain 1.8x better at week 8.
 			noHtmlRule,
 			noEmptyRule,
 			'Show availability first: a card with a table of slots, then a stack direction="horizontal" of badges, one per slot, with the time and status in the label (variant="success" for free, "warning" for few left, "error" for full). Never put badges inline in a sentence.',
-			'Then a form inside a card. Use input for name and party size (type="number" with min and max), select for date and time with concrete options, checkbox or toggle for extras, and a submit button with action="submit:<form name>".',
-			'There is no date input type. Use a select with the next 5 to 7 dates as options, formatted like "Fri, Dec 19".',
+			'Then a form inside a card. Use input for name, party size (type="number" with min and max) and date (type="date"), select for time with concrete options, checkbox or toggle for extras, and a submit button with action="submit:<form name>".',
+			'Write every date input with min set to today and max about 30 days later, both as YYYY-MM-DD.',
 			'When the user message starts with "Form submitted:", confirm with callout type="success" containing the booking details and a reference code, then offer buttons to change or cancel.',
 			'If the requested slot is full, say so with callout type="warning" and offer the closest free alternatives as send buttons.',
 			followUpRule,
@@ -203,7 +203,7 @@ Teams that invite a teammate in week one retain 1.8x better at week 8.
 {% form name="table-booking" %}
 {% input name="name" label="Name" placeholder="Alex Morgan" required=true /%}
 {% input name="guests" label="Guests" type="number" min=1 max=8 required=true /%}
-{% select name="date" label="Date" options=["Fri, Dec 19","Sat, Dec 20","Sun, Dec 21"] required=true /%}
+{% input name="date" label="Date" type="date" min="2025-12-17" max="2026-01-16" required=true /%}
 {% select name="time" label="Time" options=["6:30 PM","8:15 PM","9:00 PM"] required=true /%}
 {% checkbox name="terrace" label="Prefer the terrace" /%}
 {% toggle name="reminder" label="Text me a reminder" checked=true /%}

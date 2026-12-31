@@ -114,8 +114,8 @@ export const demos: Record<DemoSlug, DemoConfig> = {
 		],
 		components: [
 			{ name: 'form', use: 'Groups the fields and submits them together' },
-			{ name: 'input', use: 'Name and party size' },
-			{ name: 'select', use: 'Dates and times that are still free' },
+			{ name: 'input', use: 'Name, party size and a date picker' },
+			{ name: 'select', use: 'Times that are still free' },
 			{ name: 'toggle', use: 'Extras such as a reminder' },
 			{ name: 'badge', use: 'Free, few left or full' },
 			{ name: 'callout', use: 'The confirmation with a reference code' },
@@ -132,8 +132,8 @@ export const demos: Record<DemoSlug, DemoConfig> = {
 				a: 'The renderer calls onAction with a form_submit event that holds the field values. This demo sends them back to the model as a message. In your app you could call your booking API there.',
 			},
 			{
-				q: 'Why is the date a dropdown?',
-				a: 'The built-in input has no date type, so the prompt asks for a select with the next few dates. You can add your own date picker as a custom component.',
+				q: 'How does the date picker work?',
+				a: 'The model writes an input tag with type="date", and the browser shows its own date picker. The prompt asks for min and max, so only the next 30 days can be picked.',
 			},
 		],
 	},
