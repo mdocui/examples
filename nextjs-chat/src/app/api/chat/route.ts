@@ -8,10 +8,11 @@ import { systemPrompt } from './prompts'
 // Validate request body: prevents malformed/oversized input
 const BodySchema = z.object({
 	demo: z.enum(demoSlugs).default('ecommerce'),
-	messages: z.array(z.object({
-		role: z.enum(['user', 'assistant']),
-		content: z.string().max(8000),
-	})).min(1).max(50),
+	messages: z.array(z.discriminatedUnion('role', [
+		z.object({ role: z.literal('user'), content: z.string().max(8000) }),
+		// Our own reply can be longer. Rejecting it would end the chat, so cut it.
+		z.object({ role: z.literal('assistant'), content: z.string().transform((text) => text.slice(0, 8000)) }),
+	])).min(1).max(50),
 })
 
 type ChatMessage = z.infer<typeof BodySchema>['messages'][number]
@@ -43,7 +44,9 @@ export async function POST(req: Request) {
 async function streamAnthropic(demo: DemoSlug, messages: ChatMessage[]) {
 	const client = new Anthropic()
 
-	const stream = await client.messages.stream({
+	// Not messages.stream(), which reports a spent budget only after the response has started
+	const stream = await client.messages.create({
+		stream: true,
 		model: 'claude-haiku-4-5-20251001',
 		max_tokens: 4096,
 		system: systemPrompt(demo),

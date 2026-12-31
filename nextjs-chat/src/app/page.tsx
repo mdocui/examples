@@ -189,7 +189,7 @@ const faqs: FaqItem[] = [
 	},
 	{
 		q: 'Do I need to train the model on the syntax?',
-		a: 'No. Markdoc {% %} syntax is already in most LLM training data (Stripe docs, Cloudflare docs). Just include the auto-generated system prompt from generatePrompt() and models write it correctly.',
+		a: 'No. generatePrompt() writes the part of your system prompt that explains the tags and your components. Models still make small mistakes, and the parser handles the common ones.',
 	},
 	{
 		q: 'Can I use my own components?',
@@ -201,7 +201,7 @@ const faqs: FaqItem[] = [
 	},
 	{
 		q: 'How does streaming work?',
-		a: 'The parser processes tokens character-by-character using a state machine. As soon as {% is detected, it switches from prose mode to tag mode. No buffering, no regex, no lookahead: components appear the moment the closing tag arrives.',
+		a: 'The parser reads the reply as it arrives. Text shows right away. When a {% %} tag starts, the parser waits until that tag is complete, then shows the component. One with a body, such as a card, shows while it is still open and fills in.',
 	},
 	{
 		q: 'What frameworks are supported?',
@@ -327,12 +327,12 @@ export default function Home() {
 						</div>
 					</div>
 					<div className="flex flex-col justify-center">
-						<h3 className="text-xl font-semibold mb-3">Markdoc syntax, zero friction</h3>
+						<h3 className="text-xl font-semibold mb-3">Components as {'{% %}'} tags in text</h3>
 						<p className="text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">
 							The LLM streams plain text with <code className="text-blue-600 dark:text-blue-400 bg-zinc-100 dark:bg-zinc-900 px-1.5 py-0.5 rounded text-xs">{`{% tag %}`}</code> delimiters. The streaming parser tokenizes each chunk as it arrives and renders live UI components: stats, charts, tables, forms: inline with prose.
 						</p>
 						<p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
-							No JSON schema negotiation. No tool calls. No post-processing. The model just writes, and users see rich interactive UI appear character by character.
+							The model writes one plain text reply. A card or grid shows as soon as it opens, and fills in while the rest arrives.
 						</p>
 					</div>
 				</div>

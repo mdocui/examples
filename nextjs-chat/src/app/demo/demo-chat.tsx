@@ -137,8 +137,10 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 					.map(([k, v]) => `${k}: ${v}`)
 					.join(', ')
 				sendMessage(`Form submitted: ${summary}`)
-			} else if (event.type === 'button_click' && event.action === 'open_url' && event.params?.url) {
-				window.open(event.params.url as string, '_blank')
+			} else if (event.type === 'button_click' && event.action === 'open_url') {
+				// The model wrote this address
+				const url = String(event.params?.url ?? '')
+				if (/^https?:\/\//i.test(url)) window.open(url, '_blank', 'noopener,noreferrer')
 			} else if (event.type === 'link_click' && event.href) {
 				// The link component prevents default navigation and reports the href here
 				window.open(event.href, '_blank', 'noopener,noreferrer')
