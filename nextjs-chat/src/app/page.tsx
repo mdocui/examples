@@ -368,9 +368,9 @@ export default function Home() {
 							<div className="flex items-center gap-3 flex-wrap">
 								{pkg.badge ? (
 									<>
-										<img src={pkg.badge} alt={`${pkg.name} version`} width={88} height={20} className="h-5 w-auto" />
+										<img src={pkg.badge} alt={`${pkg.name} version`} width={88} height={20} loading="lazy" className="h-5 w-auto" />
 										{pkg.downloads && (
-											<img src={pkg.downloads} alt={`${pkg.name} downloads`} width={144} height={20} className="h-5 w-auto" />
+											<img src={pkg.downloads} alt={`${pkg.name} downloads`} width={144} height={20} loading="lazy" className="h-5 w-auto" />
 										)}
 									</>
 								) : (

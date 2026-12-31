@@ -180,6 +180,7 @@ Teams that invite a teammate in week one retain 1.8x better at week 8.
 			noEmptyRule,
 			'Show availability first: a card with a table of slots, then a stack direction="horizontal" of badges, one per slot, with the time and status in the label (variant="success" for free, "warning" for few left, "error" for full). Never put badges inline in a sentence.',
 			'Then a form inside a card. Use input for name, party size (type="number" with min and max) and date (type="date"), select for time with concrete options, checkbox or toggle for extras, and a submit button with action="submit:<form name>".',
+			'Use value to fill in the party size if the user said it, and the date whose slots you show. Never guess a value: leave it out.',
 			'Write every date input with min set to today and max about 30 days later, both as YYYY-MM-DD.',
 			'When the user message starts with "Form submitted:", confirm with callout type="success" containing the booking details and a reference code, then offer buttons to change or cancel.',
 			'If the requested slot is full, say so with callout type="warning" and offer the closest free alternatives as send buttons.',
@@ -202,8 +203,8 @@ Teams that invite a teammate in week one retain 1.8x better at week 8.
 {% card title="Your Booking" %}
 {% form name="table-booking" %}
 {% input name="name" label="Name" placeholder="Alex Morgan" required=true /%}
-{% input name="guests" label="Guests" type="number" min=1 max=8 required=true /%}
-{% input name="date" label="Date" type="date" min="2025-12-17" max="2026-01-16" required=true /%}
+{% input name="guests" label="Guests" type="number" min=1 max=8 value="4" required=true /%}
+{% input name="date" label="Date" type="date" value="2025-12-19" min="2025-12-17" max="2026-01-16" required=true /%}
 {% select name="time" label="Time" options=["6:30 PM","8:15 PM","9:00 PM"] required=true /%}
 {% checkbox name="terrace" label="Prefer the terrace" /%}
 {% toggle name="reminder" label="Text me a reminder" checked=true /%}
