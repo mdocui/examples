@@ -19,7 +19,6 @@ pnpm dev
 - `src/app/api/chat/prompts.ts`: per-demo system prompts, built once and cached
 - `src/lib/demos.ts`: demo configs (name, suggestions, placeholder, components shown, page text and FAQ)
 - `src/lib/mdocui.tsx`: shared known tags, classNames, prose renderer and error handler
-- `src/app/mdoc-message.tsx`: StreamingParser + Renderer integration with theme-aware classNames
 - `src/app/demo/demo-chat.tsx`: chat UI with `useRenderer`, action handling, streaming indicator, shared by every demo
 - `src/app/demo/page.tsx`: the `/demo` gallery; `src/app/demo/[slug]/page.tsx` serves each demo through `src/app/demo/demo-page.tsx`, which puts the chat above its components, example reply, prompt rules and FAQ
 - `src/app/doc.tsx`, `src/app/faq.tsx`: headings, code blocks and FAQ shared by the content pages

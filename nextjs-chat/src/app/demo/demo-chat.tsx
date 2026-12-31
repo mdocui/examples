@@ -1,10 +1,9 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { ActionEvent } from '@mdocui/core'
+import type { ActionEvent, ASTNode } from '@mdocui/core'
 import { demoErrorText } from '@/lib/demo-message'
 import { useRenderer, Renderer } from '@mdocui/react'
-import { MdocMessage } from '../mdoc-message'
 import { handleComponentError, rendererClassNames, renderProse } from '@/lib/mdocui'
 import type { DemoConfig } from '@/lib/demos'
 
@@ -12,26 +11,31 @@ interface Message {
 	id: string
 	role: 'user' | 'assistant'
 	content: string
+	/** An assistant message, parsed. */
+	nodes?: ASTNode[]
 }
 
 export function DemoChat({ demo }: { demo: DemoConfig }) {
 	const [completedMessages, setCompletedMessages] = useState<Message[]>([])
 	const [input, setInput] = useState('')
 	const [isLoading, setIsLoading] = useState(false)
-	// Stays true after done(): avoids unmount/remount blink between streaming and static view.
-	const [showPane, setShowPane] = useState(false)
+	// The reply shown from useRenderer. It keeps this id in completedMessages, so React keeps its form.
+	const [liveId, setLiveId] = useState<string | null>(null)
 	const scrollRef = useRef<HTMLDivElement>(null)
 	const inputRef = useRef<HTMLInputElement>(null)
 
 	// Accumulates the raw streaming text; snapshotted into completedMessages at the start of the next request.
 	const contentRef = useRef('')
 	const isLoadingRef = useRef(false)
-	const completedMessagesRef = useRef<Message[]>([])
-	useEffect(() => {
-		completedMessagesRef.current = completedMessages
-	}, [completedMessages])
 
 	const { nodes, meta, isStreaming, push, done, reset } = useRenderer()
+	const messages: Message[] = liveId
+		? [...completedMessages, { id: liveId, role: 'assistant', content: '', nodes }]
+		: completedMessages
+	const messagesRef = useRef(messages)
+	useEffect(() => {
+		messagesRef.current = messages
+	})
 
 	// Auto-scroll: only follows if already within 120 px of the bottom.
 	const scrollRafRef = useRef<number | null>(null)
@@ -56,27 +60,21 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 			const userMsg: Message = { id: crypto.randomUUID(), role: 'user', content }
 
 			// Snapshot previous response + add user message + reset: one render batch, no blink.
-			const previousContent = contentRef.current
+			const history = messagesRef.current
+				.map((msg) => (msg.id === liveId ? { ...msg, content: contentRef.current } : msg))
+				.filter((msg) => msg.content)
+			history.push(userMsg)
 			reset()
 			contentRef.current = ''
-			setCompletedMessages((prev) => {
-				const next = [...prev]
-				if (previousContent) {
-					next.push({ id: crypto.randomUUID(), role: 'assistant', content: previousContent })
-				}
-				next.push(userMsg)
-				return next
-			})
+			setCompletedMessages(history)
 
 			isLoadingRef.current = true
 			setInput('')
-			setShowPane(true)
+			setLiveId(crypto.randomUUID())
 			setIsLoading(true)
 			scrollToBottom(true)
 
-			const apiMessages = [...completedMessagesRef.current, userMsg].map(
-				({ role, content }) => ({ role, content }),
-			)
+			const apiMessages = history.map(({ role, content }) => ({ role, content }))
 
 			try {
 				const res = await fetch('/api/chat', {
@@ -107,11 +105,12 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 			} catch (err) {
 				done()
 				console.error(err)
+				const content = demoErrorText(err)
 				setCompletedMessages((prev) => [
 					...prev,
-					{ id: crypto.randomUUID(), role: 'assistant', content: demoErrorText(err) },
+					{ id: crypto.randomUUID(), role: 'assistant', content, nodes: [{ type: 'prose', content }] },
 				])
-				setShowPane(false)
+				setLiveId(null)
 				contentRef.current = ''
 			}
 
@@ -119,7 +118,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 			setIsLoading(false)
 			inputRef.current?.focus({ preventScroll: true })
 		},
-		[demo.slug, push, done, reset, scrollToBottom],
+		[demo.slug, liveId, push, done, reset, scrollToBottom],
 	)
 
 	const handleSubmit = (e: React.FormEvent) => {
@@ -156,7 +155,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 		setCompletedMessages([])
 		setInput('')
 		setIsLoading(false)
-		setShowPane(false)
+		setLiveId(null)
 	}, [reset])
 
 	const [fullScreen, setFullScreen] = useState(false)
@@ -173,7 +172,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 		}
 	}, [fullScreen])
 
-	const isEmpty = completedMessages.length === 0 && !showPane
+	const isEmpty = messages.length === 0
 
 	return (
 		<section
@@ -242,7 +241,7 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 						</div>
 					)}
 
-					{completedMessages.map((msg) => (
+					{messages.map((msg) => (
 						<div key={msg.id} className="animate-in fade-in">
 							{msg.role === 'user' ? (
 								<div className="flex justify-end">
@@ -252,34 +251,26 @@ export function DemoChat({ demo }: { demo: DemoConfig }) {
 								</div>
 							) : (
 								<AssistantBubble letter={demo.letter}>
-									<MdocMessage content={msg.content} onAction={handleAction} />
+									<Renderer
+										nodes={msg.nodes ?? []}
+										meta={msg.id === liveId ? meta : undefined}
+										isStreaming={msg.id === liveId && isStreaming}
+										onAction={handleAction}
+										onError={handleComponentError}
+										classNames={rendererClassNames}
+										renderProse={renderProse}
+									/>
+									{msg.id === liveId && isLoading && !isStreaming && nodes.length === 0 && (
+										<div className="flex items-center gap-1.5 py-1">
+											<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+											<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:150ms]" />
+											<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:300ms]" />
+										</div>
+									)}
 								</AssistantBubble>
 							)}
 						</div>
 					))}
-
-					{showPane && (
-						<div className="animate-in fade-in">
-							<AssistantBubble letter={demo.letter}>
-								<Renderer
-									nodes={nodes}
-									meta={meta}
-									isStreaming={isStreaming}
-									onAction={handleAction}
-									onError={handleComponentError}
-									classNames={rendererClassNames}
-									renderProse={renderProse}
-								/>
-								{isLoading && !isStreaming && nodes.length === 0 && (
-									<div className="flex items-center gap-1.5 py-1">
-										<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-										<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:150ms]" />
-										<span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse [animation-delay:300ms]" />
-									</div>
-								)}
-							</AssistantBubble>
-						</div>
-					)}
 				</div>
 			</div>
 
