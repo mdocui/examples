@@ -5,6 +5,7 @@ import type { ActionEvent } from '@mdocui/core'
 import { MdocMessage } from '@mdocui/ai-sdk'
 import { DefaultChatTransport } from 'ai'
 import { useState } from 'react'
+import { isTooFast, TOO_FAST_MESSAGE } from '@/lib/demo-message'
 
 const suggestions = ['How are sales trending?', 'Compare coffee and beans', 'Show a monthly table']
 
@@ -44,7 +45,9 @@ export function Chat() {
 			{busy && <p role="status" className="text-sm text-zinc-500">Working...</p>}
 			{error && (
 				<p role="alert" className="text-sm text-red-600 dark:text-red-400">
-					The demo could not answer. It may have reached its usage limit. You can run it locally with your own key.
+					{isTooFast(error)
+						? TOO_FAST_MESSAGE
+						: 'The demo could not answer. It may have reached its usage limit. You can run it locally with your own key.'}
 				</p>
 			)}
 

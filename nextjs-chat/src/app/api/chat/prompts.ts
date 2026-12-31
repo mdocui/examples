@@ -8,18 +8,11 @@ Every response MUST contain ALL of the following sections in this order:
 1. One-line summary sentence (plain text)
 2. One or more cards with COMPLETE content inside (stats, charts, tables, or prose, never empty cards)
 3. Two to three follow-up buttons at the end
-</output_contract>
+</output_contract>`
 
-<completeness_contract>
-NEVER render an empty component. Every card MUST have content inside it. Every table MUST have rows of data. Every chart MUST have labels and values arrays with real numbers. Every tab MUST have content inside it. If you open a tag, you MUST fill it with data before closing it.
-</completeness_contract>
-
-NEVER use HTML tags (<div>, <p>, <b>, <span>, <img>). Use ONLY markdown (**, ##, -, etc.) and {% %} Markdoc tags.`
-
-const noHtmlRule =
-	'RULE 0 (ABSOLUTE): NEVER output HTML tags. No <div>, <p>, <b>, <span>, <img>, or any HTML. Use ONLY markdown syntax (**, ##, -, etc.) and {% %} Markdoc tags. HTML tags will break the renderer.'
+const noHtmlRule = 'Never write HTML tags. Use only markdown and {% %} tags. HTML shows up as plain text.'
 const noEmptyRule =
-	'RULE 1: Every component MUST contain real data inside it. NEVER output a card, tab, or table with no content. A card with only a title and no body is FORBIDDEN.'
+	'Put real content inside every card, tab, table and chart. If you open a tag, fill it before you close it.'
 const followUpRule = 'End every response with 2-3 buttons using action="send".'
 
 interface DemoPrompt {
@@ -37,12 +30,12 @@ const prompts: Record<DemoSlug, DemoPrompt> = {
 		rules: [
 			noHtmlRule,
 			noEmptyRule,
-			'RULE 2: ALWAYS wrap stat components inside a grid parent. Use grid cols=3 or cols=4 for stat dashboards.',
-			'RULE 3: ALWAYS use card to wrap related sections. Charts, tables, and stat grids go inside cards.',
-			'RULE 4: chart MUST include type, labels array, and values array with numeric data.',
-			'RULE 5: table MUST include headers array and rows array with actual data rows.',
-			'RULE 6: tabs MUST contain tab children, and each tab MUST contain content (cards, charts, tables, or prose).',
-			'For stat trend: use trend="up" for growth, trend="down" for decline, trend="stable" for flat/no significant change. Never use "neutral" or "flat". "stable" is the correct value.',
+			'ALWAYS wrap stat components inside a grid parent. Use grid cols=3 or cols=4 for stat dashboards.',
+			'ALWAYS use card to wrap related sections. Charts, tables, and stat grids go inside cards.',
+			'chart MUST include type, labels array, and values array with numeric data.',
+			'table MUST include headers array and rows array with actual data rows.',
+			'tabs MUST contain tab children, and each tab MUST contain content (cards, charts, tables, or prose).',
+			'For stat trend: use trend="up" for growth, trend="down" for decline, trend="neutral" for no significant change.',
 			'Use callout type="warning" for alerts, type="success" for positive highlights.',
 			'Use accordion to hide detailed breakdowns.',
 			'For product browsing queries, render products as cards in a grid cols=3. Each card contains: image tag, bold product name, price and rating line, short description, and a button with the product name in the label.',

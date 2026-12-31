@@ -35,6 +35,10 @@ Open `/demo` for the gallery. Besides ShopMetrics there are four more demos, eac
 
 Demo configs live in `src/lib/demos.ts` and prompts in `src/app/api/chat/prompts.ts`. The page sends `demo` in the request body to pick the prompt.
 
+## Playground
+
+`/playground` renders markup as you type. The [`@mdocui/devtools`](https://www.npmjs.com/package/@mdocui/devtools) panel in the corner is `src/app/playground/devtools.tsx`.
+
 ## Vercel AI SDK example
 
 `/examples/vercel-ai-sdk-generative-ui` runs the same idea with `useChat`, `streamText` and [`@mdocui/ai-sdk`](https://www.npmjs.com/package/@mdocui/ai-sdk). The route is `src/app/api/chat/ai-sdk/route.ts` and the client is `src/app/examples/vercel-ai-sdk-generative-ui/chat.tsx`. The page prints both files, so edit them with readers in mind.
@@ -78,4 +82,5 @@ Any OpenAI-compatible gateway works too: set `OPENAI_BASE_URL` to its `/v1` URL 
 - [mdocUI Documentation](https://mdocui.dev/docs)
 - [@mdocui/core on npm](https://www.npmjs.com/package/@mdocui/core)
 - [@mdocui/react on npm](https://www.npmjs.com/package/@mdocui/react)
+- [@mdocui/devtools on npm](https://www.npmjs.com/package/@mdocui/devtools)
 - [@mdocui/cli on npm](https://www.npmjs.com/package/@mdocui/cli)

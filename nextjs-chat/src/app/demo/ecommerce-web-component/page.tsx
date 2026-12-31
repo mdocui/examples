@@ -5,7 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ActionEvent } from '@mdocui/core'
-import { DEMO_LIMIT_MESSAGE } from '@/lib/demo-message'
+import { demoErrorText } from '@/lib/demo-message'
 
 const SUGGESTIONS = [
 	'Show me Q4 revenue by month',
@@ -49,7 +49,7 @@ export default function WebComponentDemo() {
 			})
 			if (!res.ok) {
 				const body = await res.json().catch(() => null)
-				throw new Error(res.status === 429 ? DEMO_LIMIT_MESSAGE : (body?.error ?? `Request failed (${res.status})`))
+				throw new Error(body?.error ?? `Request failed (${res.status})`)
 			}
 			if (!res.body) throw new Error('No response stream')
 
@@ -63,7 +63,8 @@ export default function WebComponentDemo() {
 			host.done()
 		} catch (err) {
 			host.done()
-			setError(err instanceof Error ? err.message : 'Something went wrong.')
+			console.error(err)
+			setError(demoErrorText(err))
 		} finally {
 			setLoading(false)
 		}
@@ -120,7 +121,7 @@ export default function WebComponentDemo() {
 					aria-label="Message"
 					placeholder="Ask about your store"
 					disabled={loading || !ready}
-					className="flex-1 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+					className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
 				/>
 				<button
 					type="submit"

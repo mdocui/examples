@@ -41,16 +41,17 @@ Open http://localhost:3000
 
 ### Playground
 
-Visit `/playground` in the running app to experiment with mdocUI tags interactively.
+Visit `/playground` in the running app to experiment with mdocUI tags interactively. The [devtools](https://mdocui.dev/docs/devtools) panel in the corner shows how your markup is parsed and replays it chunk by chunk.
 
-### Built on mdocUI 0.10
+### Built on mdocUI 0.11
 
 - **`component()`**: custom or restyled components are a list passed to `useRenderer({ components })` and `<Renderer components={components} />`; the built-ins are always included
 - **`createRegistry()`**: the built-ins plus your definitions, for `generatePrompt(registry, options)`
 - **Typed actions**: `onAction` receives an `ActionEvent` union; a button with `action="send"` fires `{ type: 'send', text }` with its label
 - **Shimmer placeholders**: animated loading state while components stream in (`ComponentShimmer` or custom `renderPendingComponent`)
+- **Devtools**: `<mdoc-devtools>` from `@mdocui/devtools` shows parse errors and wrong props, and replays a reply
 - **`contextData`**: pass arbitrary app data to components via the Renderer prop
-- **Verbosity prompt modes**: `generatePrompt(registry, { verbosity: 'minimal' | 'default' | 'detailed' })` controls system prompt size
+- **Verbosity prompt modes**: `generatePrompt(registry, { verbosity: 'minimal' | 'default' })` controls system prompt size
 
 Upgrading your own app from 0.8? See [Upgrading from 0.8](https://github.com/mdocui/mdocui#upgrading-from-08).
 
@@ -59,4 +60,4 @@ Upgrading your own app from 0.8? See [Upgrading from 0.8](https://github.com/mdo
 - [Live Demo](https://mdocui.dev)
 - [mdocUI GitHub](https://github.com/mdocui/mdocui)
 - [Documentation](https://mdocui.dev/docs)
-- [@mdocui/core](https://www.npmjs.com/package/@mdocui/core) | [@mdocui/react](https://www.npmjs.com/package/@mdocui/react) | [@mdocui/cli](https://www.npmjs.com/package/@mdocui/cli)
+- [@mdocui/core](https://www.npmjs.com/package/@mdocui/core) | [@mdocui/react](https://www.npmjs.com/package/@mdocui/react) | [@mdocui/devtools](https://www.npmjs.com/package/@mdocui/devtools) | [@mdocui/cli](https://www.npmjs.com/package/@mdocui/cli)
