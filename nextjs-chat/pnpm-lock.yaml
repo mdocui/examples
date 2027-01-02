@@ -33,26 +33,26 @@ importers:
         specifier: ^1.9.1
         version: 1.9.1(@aws-sdk/credential-provider-node@3.973.2)(@langchain/core@1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)
       '@mdocui/ag-ui':
-        specifier: ^0.12.0
-        version: 0.12.0(@ag-ui/core@1.0.8(zod@4.6.7))
+        specifier: ^0.13.0
+        version: 0.13.0(@ag-ui/core@1.0.8(zod@4.6.7))
       '@mdocui/ai-sdk':
-        specifier: ^0.12.0
-        version: 0.12.0(@mdocui/react@0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(ai@7.1.21(zod@4.6.7))(react@19.3.1)
+        specifier: ^0.13.0
+        version: 0.13.0(@mdocui/react@0.13.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(ai@7.1.21(zod@4.6.7))(react@19.3.1)
       '@mdocui/core':
-        specifier: ^0.12.0
-        version: 0.12.0
+        specifier: ^0.13.0
+        version: 0.13.0
       '@mdocui/devtools':
-        specifier: ^0.12.0
-        version: 0.12.0
+        specifier: ^0.13.0
+        version: 0.13.0
       '@mdocui/langchain':
-        specifier: ^0.12.0
-        version: 0.12.0(@langchain/core@1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+        specifier: ^0.13.0
+        version: 0.13.0(@langchain/core@1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
       '@mdocui/react':
-        specifier: ^0.12.0
-        version: 0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.13.0
+        version: 0.13.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@mdocui/web-components':
-        specifier: ^0.12.0
-        version: 0.12.0
+        specifier: ^0.13.0
+        version: 0.13.0
       ai:
         specifier: ^7.1.21
         version: 7.1.21(zod@4.6.7)
@@ -1052,40 +1052,40 @@ packages:
   '@langchain/protocol@0.0.21':
     resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
-  '@mdocui/ag-ui@0.12.0':
-    resolution: {integrity: sha512-mem4ru/rlKToex0PRgrZAGKgQYThsRCje24d0+O2D3Mdne41mEc6gEgKx1rt/8O2aCR+9A3YwsKPnslhogsGgA==}
+  '@mdocui/ag-ui@0.13.0':
+    resolution: {integrity: sha512-k+gCt9JCPwzCrgI3qHn5nG/fcPYACHMb95rvw0iIOn9wSwKGzZvjm/KT4NxZYe5sROk9RA/+jqbWzLUSuP7hIQ==}
     peerDependencies:
       '@ag-ui/core': ^1.0.0
 
-  '@mdocui/ai-sdk@0.12.0':
-    resolution: {integrity: sha512-JKLvyYhdaDCLMSCAhrXKVIWWw2VrzCEWW1a2CnbKwDRGefnGvRdBMfFXtvrlftQEvBfHiGThYvs9GZDDxoMIqw==}
+  '@mdocui/ai-sdk@0.13.0':
+    resolution: {integrity: sha512-LVVzMnAopJCdDYQCBYqiJZVNr9ZG7Di6qflYPxtyLvzGQB8EGS3oXWoMStnzMuvmXgfF4LLyvovoblQNO58tWg==}
     peerDependencies:
-      '@mdocui/react': ^0.12.0
+      '@mdocui/react': ^0.13.0
       ai: ^7.0.0
       react: '>=19'
 
-  '@mdocui/core@0.12.0':
-    resolution: {integrity: sha512-Ozq52Z6wHgmRCdUVXWyoRbB/OPvf2VyKjSXnzFlaVIKuT8o2PzZI9UNJpo0diY1C0CmiTBQFEa6GKJIHR4M3SQ==}
+  '@mdocui/core@0.13.0':
+    resolution: {integrity: sha512-udEHQDSE554koGs3aMme/ibyMuSIiWFafZ/Knzz13uYW5FUWjGfJwOvWcW9tadxJ4RP3addAVdMD5FSYQDyU4Q==}
 
-  '@mdocui/devtools@0.12.0':
-    resolution: {integrity: sha512-iuwmSILnVpOGQ5u8MnQVXnwMBSMjFy3yXkuqiBPn26yQzLhW5cDD85UpPvMacgUKI/LTdsJbvDCRwRJX7it0FA==}
+  '@mdocui/devtools@0.13.0':
+    resolution: {integrity: sha512-jTtP52MFMz+8Si1yAp00qhCP+HEzhKLnF6hH5eHGZHzUYHeVMgiXIyFq7vFJaaQ+j4azshdYAXeDxYqUdyYOhw==}
 
-  '@mdocui/langchain@0.12.0':
-    resolution: {integrity: sha512-RJcoMkJLPViUAogRPMYsVQZkDhpABH7yXhHIklYGmsSocZNFrz5I/x60fUp5Wwe9J+a34d6/U9Fcq7SkEJJ/3g==}
+  '@mdocui/langchain@0.13.0':
+    resolution: {integrity: sha512-jbDda6vQcJRGFRdWP9bspe8RKrNKClknMhCKXRWJ/ypt11B6pcY4WAV8smL2hEscHGNeSdlj01woOU02x4vXrg==}
     peerDependencies:
       '@langchain/core': ^1.0.0
     peerDependenciesMeta:
       '@langchain/core':
         optional: true
 
-  '@mdocui/react@0.12.0':
-    resolution: {integrity: sha512-TFxuSZbikpUzXp3Ih3SONsIRXPNLF9gaQIXpIlvFLd+S5VSugPstTl/vSFg9jwPDwfiKNishMjulgRsaa5wmLQ==}
+  '@mdocui/react@0.13.0':
+    resolution: {integrity: sha512-+yCM2lluc7a/56dD14P6G2zpcEI/i1oSOjzne5ztBJ9qOrwuFnQ2MkwZU+GHkmvIIsbFsKM3114KeoGzc9p9uA==}
     peerDependencies:
       react: '>=19'
       react-dom: '>=19'
 
-  '@mdocui/web-components@0.12.0':
-    resolution: {integrity: sha512-GpgvigahEctBSagqvhCOhpKMWY5cU61hueQirVBfpDuwreeoL71CRanH87QKW5iUqa+Q6VFNzyVypXi9ITMGLA==}
+  '@mdocui/web-components@0.13.0':
+    resolution: {integrity: sha512-3zetIp4RzZagES5QsXNU2xzta65Kj+I6JoyMECVb0IwvicD7UaJyH1tul47jf3PNMF62vhyYkUD47+TBItQVRA==}
 
   '@mixmark-io/domino@2.3.0':
     resolution: {integrity: sha512-O6F8Yv5+hw4yegCsSNg52Jc7r3JSL1S5ZnO6uY5AHtEMz0ujWQOwpT43l0TAzW/HoK3HokTsZD32fPqnDl0l7w==}
@@ -3865,40 +3865,40 @@ snapshots:
 
   '@langchain/protocol@0.0.21': {}
 
-  '@mdocui/ag-ui@0.12.0(@ag-ui/core@1.0.8(zod@4.6.7))':
+  '@mdocui/ag-ui@0.13.0(@ag-ui/core@1.0.8(zod@4.6.7))':
     dependencies:
       '@ag-ui/core': 1.0.8(zod@4.6.7)
-      '@mdocui/core': 0.12.0
+      '@mdocui/core': 0.13.0
 
-  '@mdocui/ai-sdk@0.12.0(@mdocui/react@0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(ai@7.1.21(zod@4.6.7))(react@19.3.1)':
+  '@mdocui/ai-sdk@0.13.0(@mdocui/react@0.13.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(ai@7.1.21(zod@4.6.7))(react@19.3.1)':
     dependencies:
-      '@mdocui/react': 0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@mdocui/react': 0.13.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       ai: 7.1.21(zod@4.6.7)
       react: 19.3.1
 
-  '@mdocui/core@0.12.0':
+  '@mdocui/core@0.13.0':
     dependencies:
       zod: 4.6.7
 
-  '@mdocui/devtools@0.12.0':
+  '@mdocui/devtools@0.13.0':
     dependencies:
-      '@mdocui/core': 0.12.0
+      '@mdocui/core': 0.13.0
 
-  '@mdocui/langchain@0.12.0(@langchain/core@1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@mdocui/langchain@0.13.0(@langchain/core@1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
     dependencies:
-      '@mdocui/core': 0.12.0
+      '@mdocui/core': 0.13.0
     optionalDependencies:
       '@langchain/core': 1.5.7(@opentelemetry/api@1.10.0)(openai@7.74.1(@aws-sdk/credential-provider-node@3.973.2)(@smithy/hash-node@4.5.2)(@smithy/signature-v4@5.7.6)(undici@8.13.1)(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
 
-  '@mdocui/react@0.12.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@mdocui/react@0.13.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@mdocui/core': 0.12.0
+      '@mdocui/core': 0.13.0
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@mdocui/web-components@0.12.0':
+  '@mdocui/web-components@0.13.0':
     dependencies:
-      '@mdocui/core': 0.12.0
+      '@mdocui/core': 0.13.0
 
   '@mixmark-io/domino@2.3.0': {}
 
